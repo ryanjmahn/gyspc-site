@@ -63,9 +63,9 @@ function TrackRow({ track, index }: { track: Track; index: number }) {
 
 /** §02 — not a card grid: a vertical list of tracks, illustration alternating sides. */
 export function Tracks() {
-  const { id, index, title, accent, symbol } = sections.tracks
+  const { id, title } = sections.tracks
   return (
-    <section id={id} className={`section accent-${accent}`} aria-labelledby={`${id}-title`}>
+    <section id={id} className={`section`} aria-labelledby={`${id}-title`}>
       <div className={styles.signal}>
         <DitherField height="8.5rem" density={0.42} particles={70} />
         <p className={`container ${styles.signalCaption}`} aria-hidden="true">
@@ -73,7 +73,7 @@ export function Tracks() {
         </p>
       </div>
       <div className="container">
-        <SectionHeader index={index} title={title} id={`${id}-title`} symbol={symbol} />
+        <SectionHeader id={id} title={title} />
         <p className={styles.caption}>
           {tracks.length} tracks
           <sup>

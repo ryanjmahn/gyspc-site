@@ -8,7 +8,7 @@
 
   .layout > :first-child {
     position: sticky;
-    top: calc(var(--nav-h-compact) + var(--s-4));
+    top: calc(var(--nav-h) + var(--s-4));
   }
 }
 
@@ -22,7 +22,7 @@
 
 .summary {
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr) 1.25rem;
+  grid-template-columns: minmax(0, 1fr) 1.25rem;
   align-items: baseline;
   gap: var(--s-1);
   padding-block: var(--s-3);
@@ -40,15 +40,8 @@
   text-underline-offset: 0.2em;
 }
 
-.qNo {
-  font-family: var(--font-mono);
-  font-size: var(--fs--1);
-  font-weight: 500;
-  color: var(--accent);
-}
-
 .question {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: var(--fs-2);
   line-height: 1.2;
 }
@@ -82,7 +75,7 @@
 }
 
 .answer {
-  padding: 0 0 var(--s-3) calc(3.5rem + var(--s-1));
+  padding-bottom: var(--s-3);
   max-width: 60ch;
 }
 

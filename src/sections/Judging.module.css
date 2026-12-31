@@ -1,7 +1,5 @@
 .table {
   display: grid;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
 }
 
 @media (min-width: 768px) {
@@ -41,17 +39,10 @@
   gap: var(--s-2);
   align-items: baseline;
   font-size: var(--fs-3);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.15;
   padding-bottom: var(--s-2);
   border-bottom: var(--hairline);
-}
-
-.colNo {
-  font-family: var(--font-mono);
-  font-size: var(--fs--1);
-  font-weight: 500;
-  color: var(--accent);
 }
 
 .row {
@@ -59,26 +50,11 @@
   border-bottom: var(--hairline);
 }
 
-.rowNo {
-  font-family: var(--font-mono);
-  font-size: var(--fs--1);
-  color: var(--accent);
-  margin-right: var(--s-1);
-}
-
 .prize {
   display: block;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: var(--fs-1);
-}
-
-.aside {
-  margin-top: var(--s-3);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: var(--fs-1);
-  color: var(--ink-soft);
 }
 
 .judges {
@@ -94,7 +70,7 @@
 
 .judgeName {
   display: block;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: var(--fs-1);
 }
 

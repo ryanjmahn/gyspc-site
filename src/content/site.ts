@@ -76,7 +76,6 @@ export type FormatStage = {
   id: string
   stage: string
   name: string
-  mode: string
   facts: { label: string; value: Maybe<string> }[]
 }
 
@@ -113,27 +112,11 @@ export type SectionId =
   | 'register'
 
 /** Names from components/PolicySymbol.tsx. */
-export type SymbolName =
-  | 'scales'
-  | 'ballot'
-  | 'gavel'
-  | 'document'
-  | 'cycle'
-  | 'pillar'
-  | 'partnership'
-  | 'megaphone'
-  | 'flask'
-  | 'chart'
-  | 'globe'
-  | 'question'
+export type SymbolName = 'chart' | 'scales' | 'document' | 'cycle'
 
 export type SectionMeta = {
   id: SectionId
-  index: string
   title: string
-  accent: Accent
-  /** Symbol at the end of the section header rule. */
-  symbol: SymbolName
 }
 
 /* ------------------------------------------------------------------ */
@@ -143,9 +126,6 @@ export type SectionMeta = {
 export const identity = {
   name: 'Global Youth Science & Policy Competition',
   shortName: 'GYSPC',
-  premise:
-    'Science tells us what we can do. Policy decides what we should. GYSPC asks students to do both.',
-  cycle: '2026–27',
   /** The Instagram profile picture; shown cropped to a circle. */
   logo: '/logos/gyspc.jpg',
 }
@@ -183,28 +163,22 @@ export const partnerLogos: { name: string; src: string; href?: string }[] = []
 /* ------------------------------------------------------------------ */
 
 export const sections: Record<Exclude<SectionId, 'top'>, SectionMeta> = {
-  premise: { id: 'premise', index: '01', title: 'The Premise', accent: 'blue', symbol: 'scales' },
-  tracks: { id: 'tracks', index: '02', title: 'Tracks', accent: 'purple', symbol: 'flask' },
-  format: { id: 'format', index: '03', title: 'Format', accent: 'amber', symbol: 'globe' },
-  timeline: { id: 'timeline', index: '04', title: 'Timeline', accent: 'magenta', symbol: 'cycle' },
+  premise: { id: 'premise', title: 'The Premise' },
+  tracks: { id: 'tracks', title: 'Tracks' },
+  format: { id: 'format', title: 'Format' },
+  timeline: { id: 'timeline', title: 'Timeline' },
   eligibility: {
     id: 'eligibility',
-    index: '05',
     title: 'Who Can Enter',
-    accent: 'orange',
-    symbol: 'document',
   },
   judging: {
     id: 'judging',
-    index: '06',
     title: 'Judging & Prizes',
-    accent: 'green',
-    symbol: 'gavel',
   },
-  hosts: { id: 'hosts', index: '07', title: 'Hosts', accent: 'blue', symbol: 'partnership' },
-  team: { id: 'team', index: '08', title: 'Executives', accent: 'purple', symbol: 'pillar' },
-  faq: { id: 'faq', index: '09', title: 'Questions', accent: 'teal', symbol: 'question' },
-  register: { id: 'register', index: '10', title: 'Register', accent: 'blue', symbol: 'ballot' },
+  hosts: { id: 'hosts', title: 'Hosts' },
+  team: { id: 'team', title: 'Executives' },
+  faq: { id: 'faq', title: 'Questions' },
+  register: { id: 'register', title: 'Register' },
 }
 
 export const nav: { label: string; section: SectionId }[] = [
@@ -232,7 +206,7 @@ export const contact = {
 }
 
 /* ------------------------------------------------------------------ */
-/* §00 Hero                                                           */
+/* Hero                                                           */
 /* ------------------------------------------------------------------ */
 
 export const hero = {
@@ -249,7 +223,7 @@ export const hero = {
 }
 
 /* ------------------------------------------------------------------ */
-/* §01 Premise                                                        */
+/* Premise                                                        */
 /* ------------------------------------------------------------------ */
 
 export const premise = {
@@ -258,7 +232,6 @@ export const premise = {
     'GYSPC asks for both. Entrants research a real scientific or technological issue, then propose a policy response to it.',
     'Both halves are judged — the rigour of the evidence and the judgement of the proposal.',
   ],
-  pullQuote: identity.premise,
   /** The two halves of an entry, as a process. */
   process: [
     { symbol: 'chart', label: 'Evidence', text: 'Research the science or technology.' },
@@ -269,7 +242,7 @@ export const premise = {
 }
 
 /* ------------------------------------------------------------------ */
-/* §02 Tracks                                                         */
+/* Tracks                                                         */
 /* ------------------------------------------------------------------ */
 
 export const tracks: Track[] = [
@@ -342,17 +315,15 @@ export const sdgNote =
   'SDG links are thematic. GYSPC is an independent student competition, not affiliated with the United Nations.'
 
 /* ------------------------------------------------------------------ */
-/* §03 Format                                                         */
+/* Format                                                         */
 /* ------------------------------------------------------------------ */
 
 export const format = {
-  figureCaption: 'Competition format',
   stages: [
     {
       id: 'prelim',
       stage: 'Stage 1',
       name: 'Online Preliminary',
-      mode: 'Online',
       facts: [
         { label: 'Where', value: 'Online' },
         { label: 'What happens', value: TBA },
@@ -363,7 +334,6 @@ export const format = {
       id: 'final',
       stage: 'Stage 2',
       name: 'In-person Final',
-      mode: 'In person',
       facts: [
         { label: 'Where', value: 'In person (offsite)' },
         { label: 'Venue', value: TBA },
@@ -374,18 +344,8 @@ export const format = {
 }
 
 /* ------------------------------------------------------------------ */
-/* §04 Timeline                                                       */
+/* Timeline                                                       */
 /* ------------------------------------------------------------------ */
-
-/** Live countdown shown beside the timeline. {label} and {n} are filled in automatically. */
-export const countdown = {
-  before: '{label} in',
-  during: '{label} — now',
-  unit: ['day', 'days'] as const,
-}
-
-export const timelineKey =
-  'Struck through: behind us. Circled: what comes next. Unmarked: still ahead.'
 
 export const timeline: MilestoneInput[] = [
   {
@@ -428,7 +388,7 @@ export const timeline: MilestoneInput[] = [
 ]
 
 /* ------------------------------------------------------------------ */
-/* §05 Eligibility & submission                                       */
+/* Eligibility & submission                                       */
 /* ------------------------------------------------------------------ */
 
 export const eligibility = {
@@ -448,14 +408,11 @@ export const submission = {
   ] satisfies Fact[],
 }
 
-export const rulesNote = 'Full rules will be published when registration opens.'
-
 /* ------------------------------------------------------------------ */
-/* §06 Judging & prizes                                               */
+/* Judging & prizes                                               */
 /* ------------------------------------------------------------------ */
 
 export const judging = {
-  note: 'Both halves are scored: the science and the policy.',
   /** e.g. ['Scientific accuracy', 'Feasibility of the policy'] — empty list shows TBA. */
   criteria: [] as string[],
   /** Judges block stays hidden until at least one judge is listed. */
@@ -528,7 +485,7 @@ export const executives: { heading: string; headingKo?: string; people: Executiv
 ]
 
 /* ------------------------------------------------------------------ */
-/* §09 FAQ                                                            */
+/* FAQ                                                            */
 /* ------------------------------------------------------------------ */
 
 export const faq: FAQItem[] = [
@@ -541,7 +498,7 @@ export const faq: FAQItem[] = [
 ]
 
 /* ------------------------------------------------------------------ */
-/* §10 Closing band & footer                                          */
+/* Closing band & footer                                          */
 /* ------------------------------------------------------------------ */
 
 export const closing = {

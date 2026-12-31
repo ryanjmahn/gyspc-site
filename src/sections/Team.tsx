@@ -69,11 +69,11 @@ function Person({ person, index }: { person: Executive; index: number }) {
 
 /** §08 — the executive committee as a masthead: directors large, the team beneath. */
 export function Team() {
-  const { id, index, title, accent, symbol } = sections.team
+  const { id, title } = sections.team
   return (
-    <section id={id} className={`section accent-${accent}`} aria-labelledby={`${id}-title`}>
+    <section id={id} className={`section`} aria-labelledby={`${id}-title`}>
       <div className="container">
-        <SectionHeader index={index} title={title} id={`${id}-title`} symbol={symbol} />
+        <SectionHeader id={id} title={title} />
         {executives.map((group, gi) => (
           <div key={group.heading} className={styles.group}>
             <h3 className={styles.groupHead}>

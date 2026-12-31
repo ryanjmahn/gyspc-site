@@ -4,42 +4,37 @@ import { TBA } from '../components/TBA'
 import { judging, prizes, sections } from '../content/site'
 import styles from './Judging.module.css'
 
-/** §06 — a ruled two-column table: criteria on the left, prizes on the right. */
+/** a ruled two-column table: criteria on the left, prizes on the right. */
 export function Judging() {
-  const { id, index, title, accent, symbol } = sections.judging
+  const { id, title } = sections.judging
   return (
-    <section id={id} className={`section accent-${accent}`} aria-labelledby={`${id}-title`}>
+    <section id={id} className="section" aria-labelledby={`${id}-title`}>
       <div className="container">
-        <SectionHeader index={index} title={title} id={`${id}-title`} symbol={symbol} />
+        <SectionHeader id={id} title={title} />
 
         <div className={styles.table}>
           <Reveal className={styles.col} index={0}>
-            <h3 className={styles.colHead}>
-              <span className={styles.colNo}>A.</span> Judging criteria
-            </h3>
+            <h3 className={styles.colHead}>Judging criteria</h3>
             {judging.criteria.length === 0 ? (
               <p className={styles.row}>
-                <TBA label="criteria" />
+                <TBA />
               </p>
             ) : (
               <ol className={styles.rows}>
-                {judging.criteria.map((c, i) => (
+                {judging.criteria.map((c) => (
                   <li key={c} className={styles.row}>
-                    <span className={styles.rowNo}>{String(i + 1).padStart(2, '0')}</span> {c}
+                    {c}
                   </li>
                 ))}
               </ol>
             )}
-            <p className={styles.aside}>{judging.note}</p>
           </Reveal>
 
           <Reveal className={styles.col} index={1}>
-            <h3 className={styles.colHead}>
-              <span className={styles.colNo}>B.</span> Prizes
-            </h3>
+            <h3 className={styles.colHead}>Prizes</h3>
             {prizes.length === 0 ? (
               <p className={styles.row}>
-                <TBA label="prizes" />
+                <TBA />
               </p>
             ) : (
               <ul className={styles.rows}>
