@@ -21,8 +21,6 @@ export type Maybe<T> = T | TBA
 
 export const isTBA = (v: unknown): v is TBA => v === TBA
 
-export type Link = { label: string; href: string }
-
 export type Host = {
   id: 'ies' | 'stemise'
   name: string
@@ -148,6 +146,8 @@ export const identity = {
   premise:
     'Science tells us what we can do. Policy decides what we should. GYSPC asks students to do both.',
   cycle: '2026–27',
+  /** The Instagram profile picture; shown cropped to a circle. */
+  logo: '/logos/gyspc.jpg',
 }
 
 export const hosts: Host[] = [
@@ -223,20 +223,17 @@ export const nav: { label: string; section: SectionId }[] = [
 export const registration = {
   url: TBA as Maybe<string>,
   /** Shown on the Register button while `url` is TBA. */
-  closedNote: 'Registration opens October 2026',
+  closedNote: 'Registration link to be announced',
 }
 
 export const contact = {
   email: TBA as Maybe<string>,
-  socials: [] as Link[],
+  instagram: { handle: '@gyspc.official', url: 'https://www.instagram.com/gyspc.official/' },
 }
 
 /* ------------------------------------------------------------------ */
 /* §00 Hero                                                           */
 /* ------------------------------------------------------------------ */
-
-/** Order of the multi-colour stripe (nav top, closing band). */
-export const stripe: Accent[] = ['blue', 'green', 'amber', 'magenta', 'teal', 'orange', 'purple']
 
 export const hero = {
   /** The headline is shown as an edit in progress: lead, struck phrase, inserted phrase. */
@@ -552,15 +549,13 @@ export const faq: FAQItem[] = [
 
 export const closing = {
   line: 'The future needs people who can read both the data and the room.',
-  crowdLabel: 'A crowd of people of many heights, in every colour of the palette.',
+  instagram: 'Follow along for announcements and deadlines.',
 }
 
 export const footer = {
-  columns: {
-    competition: { heading: 'Competition', sections: ['tracks', 'timeline', 'faq'] as SectionId[] },
-    hosts: { heading: 'Hosts' },
-    contact: { heading: 'Contact' },
-  },
+  explore: 'Explore',
+  hosts: 'Hosts',
+  contact: 'Contact',
   copyrightYear: 2026,
 }
 
