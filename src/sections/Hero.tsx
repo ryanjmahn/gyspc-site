@@ -1,8 +1,8 @@
 import { Button } from '../components/Button'
 import { Globe } from '../components/Globe'
-import { HostMark } from '../components/HostMark'
+import { HostLockup } from '../components/HostLockup'
 import { RegisterButton } from '../components/RegisterButton'
-import { hero, heroDataLine, hosts, tracks } from '../content/site'
+import { hero, heroDataLine, tracks } from '../content/site'
 import styles from './Hero.module.css'
 
 const trackAccents = tracks.map((t) => t.accent)
@@ -31,12 +31,8 @@ export function Hero() {
       </div>
 
       <div className={`container ${styles.strip}`}>
-        <p className={styles.hosted}>
-          Hosted by
-          {hosts.map((h) => (
-            <HostMark key={h.id} host={h} />
-          ))}
-        </p>
+        <p>Hosted by</p>
+        <HostLockup />
         <p>{heroDataLine}</p>
       </div>
     </section>
