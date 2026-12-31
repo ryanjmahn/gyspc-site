@@ -21,18 +21,18 @@
   height: 2.2em;
 }
 
-/* IES: serif, in its own navy. */
+/* IES, in its own navy. */
 .ies {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-weight: 600;
   color: var(--ies);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
 }
 
-/* STEMise: mono, in its own blue. */
+/* STEMise, in its own blue. */
 .stemise {
-  font-family: var(--font-mono);
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--stemise);
 }
@@ -41,14 +41,6 @@
   font-size: var(--fs-0);
 }
 
-.ies.sm {
-  font-size: var(--fs-1);
-}
-
 .lg {
   font-size: var(--fs-3);
-}
-
-.ies.lg {
-  font-weight: 400;
 }

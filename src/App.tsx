@@ -1,7 +1,6 @@
 import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
 import { useEffect } from 'react'
 import { Footer } from './components/Footer'
-import { IssuesBelt } from './components/IssuesBelt'
 import { Nav } from './components/Nav'
 import { ClosingCTA } from './sections/ClosingCTA'
 import { Eligibility } from './sections/Eligibility'
@@ -34,7 +33,6 @@ export default function App() {
         <Nav />
         <main id="main" tabIndex={-1}>
           <Hero />
-          <IssuesBelt />
           <Premise />
           <Tracks />
           <Format />

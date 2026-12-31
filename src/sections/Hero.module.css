@@ -1,169 +1,178 @@
 .hero {
-  padding-block: calc(var(--section-pad) * 0.75);
   scroll-margin-top: var(--nav-h);
 }
 
-.grid {
-  display: grid;
-  row-gap: var(--s-5);
-}
-
-@media (min-width: 960px) {
-  .grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: var(--s-6);
-    align-items: center;
-  }
-}
-
-.aside {
-  display: grid;
-  gap: var(--s-3);
-  justify-items: center;
-  width: 100%;
-  max-width: 30rem;
-  justify-self: center;
-}
-
-.legend {
+.stage {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--s-1) var(--s-3);
-  font-family: var(--font-mono);
-  font-size: var(--fs--1);
-}
-
-.legend li {
-  display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.5em;
-}
-
-.legend a {
-  text-decoration: none;
-}
-
-.legend a:hover {
-  text-decoration: underline;
-}
-
-.legendDot {
-  width: 0.65em;
-  height: 0.65em;
-  border-radius: 50%;
-  background: var(--accent);
-  transition: transform var(--t-fast) var(--ease);
-}
-
-.legend li:hover .legendDot,
-.legend li:focus-within .legendDot {
-  transform: scale(1.6);
-}
-
-.legend li:hover a,
-.legend li:focus-within a {
-  color: var(--accent);
-}
-
-.hint {
-  font-family: var(--font-mono);
-  font-size: var(--fs--2);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-top: calc(var(--s-2) * -1);
-}
-
-.kicker {
-  margin-bottom: var(--s-4);
+  min-height: calc(100svh - var(--nav-h) - 5.5rem);
+  margin: clamp(0.5rem, 1.5vw, 1.25rem);
+  margin-bottom: 0;
+  padding: clamp(1.75rem, 4.5vh, 4rem) var(--s-2) 0;
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  text-align: center;
 }
 
 .headline {
-  font-size: clamp(2.75rem, 6.2vw, 6rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  font-variation-settings: 'opsz' 144;
-  text-wrap: initial;
+  font-size: clamp(2.3rem, 5.6vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
 }
 
-.lead,
-.struck,
-.inserted {
+.headline > * {
   display: block;
   width: fit-content;
+  margin-inline: auto;
+  white-space: nowrap;
+}
+
+/* Two lines instead of three where they fit, which leaves the globe more of the stage. */
+@media (min-width: 900px) {
+  .headline {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    column-gap: 0.24em;
+  }
+
+  .headline > .inserted {
+    grid-column: 1 / -1;
+  }
 }
 
 .struck {
+  position: relative;
   text-decoration: none;
   color: var(--ink-soft);
 }
 
+.struck::after {
+  content: '';
+  position: absolute;
+  inset: 56% -0.1em auto;
+  height: 0.07em;
+  border-radius: 1em;
+  background: var(--red);
+  transform-origin: left;
+}
+
 .inserted {
   text-decoration: none;
-  font-style: italic;
-  color: var(--mark);
-  margin-top: 0.02em;
-  padding-left: 0.35em;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 .lede {
-  margin-top: var(--s-6);
-  max-width: 44ch;
-  font-size: var(--fs-1);
-  line-height: 1.5;
-}
-
-.data {
+  max-width: 68ch;
   margin-top: var(--s-3);
-  font-family: var(--font-mono);
-  font-size: var(--fs--1);
-  letter-spacing: 0.08em;
+  font-size: clamp(1rem, 1.4vw, var(--fs-1));
+  line-height: 1.5;
   color: var(--ink-soft);
 }
 
 .ctas {
+  position: relative;
+  z-index: 1; /* the globe's canvas overlaps this row */
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--s-2);
-  margin-top: var(--s-5);
+  margin-top: var(--s-3);
 }
 
-.note {
-  justify-self: start;
+/* The globe is cropped by the bottom of the stage. */
+.globe {
+  position: relative;
+  flex: 1;
+  width: min(140%, 55rem);
+  min-height: clamp(20rem, 60vw, 25.5rem);
+  margin-top: -1.75rem;
+}
+
+.globe > * {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-4);
+  padding-block: var(--s-3);
+  color: var(--ink-soft);
 }
 
 .hosted {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-1) var(--s-2);
-  padding-top: var(--s-3);
-  border-top: var(--hairline);
-  grid-column: 1 / -1;
+  gap: var(--s-1) var(--s-3);
 }
 
-.hostList {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-1) var(--s-2);
+/* Opening: the question lands, gets struck out, and the better one is written in. */
+@media (prefers-reduced-motion: no-preference) {
+  .headline > *,
+  .lede,
+  .ctas {
+    animation: rise 900ms var(--ease) backwards;
+  }
+
+  .struck {
+    animation-delay: 120ms;
+  }
+
+  .struck::after {
+    animation: strike 450ms 1000ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  }
+
+  .headline > .inserted {
+    animation: write 900ms 1400ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  }
+
+  .lede {
+    animation-delay: 300ms;
+  }
+
+  .ctas {
+    animation-delay: 420ms;
+  }
+
+  .globe {
+    animation: globe 1800ms 200ms var(--ease) backwards;
+  }
 }
 
-.hostItem {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
 }
 
-.times {
-  font-family: var(--font-mono);
-  color: var(--ink-soft);
+@keyframes strike {
+  from {
+    scale: 0 1;
+  }
 }
 
-@media (min-width: 960px) {
-  .hosted {
-    margin-top: var(--s-4);
+@keyframes write {
+  from {
+    clip-path: inset(-20% 100% -20% -5%);
+  }
+  to {
+    clip-path: inset(-20% -5% -20% -5%);
+  }
+}
+
+@keyframes globe {
+  from {
+    opacity: 0;
+    translate: 0 12rem;
+    scale: 0.8;
   }
 }

@@ -243,11 +243,8 @@ export const hero = {
     inserted: 'what we should do.',
   },
   lede: `The ${identity.name} is a global contest for students who can research a scientific question and argue what society should do about it.`,
-  marginNote: 'Every technology is also a policy question.',
   globeLabel:
-    'A slowly turning globe drawn in dots, circled by an orbit carrying the four competition tracks.',
-  issuesLabel: 'On the table',
-  globeHint: 'Drag to turn the globe',
+    'A slowly turning globe drawn in dots, circled by a red arrow carrying the four competition tracks.',
   secondaryCta: { label: 'Read the tracks', section: 'tracks' as SectionId },
 }
 
@@ -591,15 +588,14 @@ export function withStatus(items: MilestoneInput[], today: Date = new Date()): M
   }))
 }
 
-const regOpen = timeline.find((m) => m.id === 'reg-open')
+const finals = timeline.find((m) => m.id === 'finals')
 
-/** e.g. GLOBAL · HYBRID · 4 TRACKS · REGISTRATION OPENS OCT 2026 */
+/** e.g. Global · Hybrid · 4 tracks · Finals Feb 2027 */
 export const heroDataLine = [
   'Global',
   'Hybrid',
   `${tracks.length} tracks`,
-  regOpen?.shortDate ? `Registration opens ${regOpen.shortDate}` : undefined,
+  finals?.shortDate ? `Finals ${finals.shortDate}` : undefined,
 ]
   .filter(Boolean)
   .join(' · ')
-  .toUpperCase()
