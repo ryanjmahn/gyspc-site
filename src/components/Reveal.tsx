@@ -32,9 +32,9 @@ export function Reveal({ children, as = 'div', index = 0, className, id }: Props
       ref={ref as never}
       className={className}
       id={id}
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 48 }}
       animate={play ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: 0.6, delay: Math.min(index, 8) * 0.08, ease: [0.22, 0.61, 0.36, 1] }}
+      transition={{ duration: 0.9, delay: Math.min(index, 8) * 0.08, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </Motion>

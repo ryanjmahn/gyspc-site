@@ -21,14 +21,10 @@ export type Maybe<T> = T | TBA
 
 export const isTBA = (v: unknown): v is TBA => v === TBA
 
-export type Link = { label: string; href: string }
-
 export type Host = {
   id: 'ies' | 'stemise'
   name: string
   shortName: string
-  /** Which of the site's two voices this host carries. */
-  voice: 'humanities' | 'science'
   role: string
   description: Maybe<string>
   url: Maybe<string>
@@ -38,18 +34,16 @@ export type Host = {
 
 export type IllustrationId = 'ai' | 'bio' | 'climate' | 'society'
 
-/** Colours from the global palette (tokens.css). Each section and track gets one. */
-export type Accent = 'blue' | 'orange' | 'green' | 'teal' | 'magenta' | 'purple' | 'amber'
+/** Track colours, from tokens.css. */
+export type Accent = 'purple' | 'green' | 'teal' | 'orange'
 
 export type Track = {
   id: string
   name: string
   topics: string[]
-  /** Draft framing question, shown in serif italic. */
+  /** Draft framing question, shown in serif. */
   question: string
   accent: Accent
-  /** UN Sustainable Development Goals this track speaks to (numbers; see `sdgs`). */
-  sdgs: number[]
   illustration: IllustrationId
   /** Screen-reader description of the track illustration. */
   illustrationLabel: string
@@ -78,7 +72,6 @@ export type FormatStage = {
   id: string
   stage: string
   name: string
-  mode: string
   facts: { label: string; value: Maybe<string> }[]
 }
 
@@ -91,9 +84,9 @@ export type Judge = { name: string; affiliation: string }
 export type Executive = {
   name: string
   /** Position at their home organisation, e.g. 'Founder & Executive Director'. */
-  position: string
+  position?: string
   /** Home organisation. Starts with "IES" or "STEMise" to pick up that host's colour. */
-  affiliation: string
+  affiliation?: string
   /** Their roles on the GYSPC committee (English + optional Korean). */
   roles: { en: string; ko?: string }[]
   /** Path under /public, e.g. '/team/ryan-ahn.webp' (square headshot). TBA → placeholder. */
@@ -111,31 +104,16 @@ export type SectionId =
   | 'judging'
   | 'hosts'
   | 'team'
+  | 'partners'
   | 'faq'
   | 'register'
 
 /** Names from components/PolicySymbol.tsx. */
-export type SymbolName =
-  | 'scales'
-  | 'ballot'
-  | 'gavel'
-  | 'document'
-  | 'cycle'
-  | 'pillar'
-  | 'partnership'
-  | 'megaphone'
-  | 'flask'
-  | 'chart'
-  | 'globe'
-  | 'question'
+export type SymbolName = 'chart' | 'scales' | 'document' | 'cycle'
 
 export type SectionMeta = {
   id: SectionId
-  index: string
   title: string
-  accent: Accent
-  /** Symbol at the end of the section header rule. */
-  symbol: SymbolName
 }
 
 /* ------------------------------------------------------------------ */
@@ -145,66 +123,70 @@ export type SectionMeta = {
 export const identity = {
   name: 'Global Youth Science & Policy Competition',
   shortName: 'GYSPC',
-  premise:
-    'Science tells us what we can do. Policy decides what we should. GYSPC asks students to do both.',
-  cycle: '2026–27',
+  /** The Instagram profile picture; shown cropped to a circle. */
+  logo: '/logos/gyspc.jpg',
 }
 
+/** Alphabetical: IES, then STEMise. */
 export const hosts: Host[] = [
-  {
-    id: 'stemise',
-    name: 'STEMise',
-    shortName: 'STEMise',
-    voice: 'science',
-    role: 'Co-host · the STEM voice',
-    description:
-      'An international youth-led nonprofit running free global STEM competitions and hackathons, and supporting student-led chapters in their own communities.',
-    url: 'https://www.stemise.org',
-    logo: '/logos/stemise.webp',
-  },
   {
     id: 'ies',
     name: 'Interscholastic Ethics Society',
     shortName: 'IES',
-    voice: 'humanities',
     role: 'Co-host · the ethics & policy voice',
     description:
       'A student-led organization dedicated to ethical discourse and civic engagement — founded in Korea in 2023, it turns dialogue into service through ethics forums, debate, policy advocacy and community service.',
     url: 'https://ie-society.com',
     logo: '/logos/ies.webp',
   },
+  {
+    id: 'stemise',
+    name: 'STEMise',
+    shortName: 'STEMise',
+    role: 'Co-host · the STEM voice',
+    description:
+      'A student-led organization that runs free hackathons, olympiads and challenges for students worldwide. It has served more than 7,900 students from 142 countries, and supports 129 student-led chapters and hands-on STEM education.',
+    url: 'https://www.stemise.org',
+    logo: '/logos/stemise.webp',
+  },
 ]
 
-/** Scrolling partner-logo belt. Stays hidden until at least one logo is added. */
-export const partnerLogos: { name: string; src: string; href?: string }[] = []
+export const partners = {
+  /** Add `{ name, src: '/logos/<file>', href? }` for each partner, in display order. */
+  logos: [
+    {
+      name: 'Modus Ponens Institute',
+      src: '/logos/modus-ponens.png',
+      href: 'https://www.modusponensinstitute.com/',
+    },
+    { name: 'TKEthics', src: '/logos/tkethics.png', href: 'https://cn.tkethics.org/' },
+  ] as { name: string; src: string; href?: string }[],
+  invite: 'Partner with GYSPC',
+  text: 'We welcome schools, organizations and companies that want to support student work in science and policy.',
+}
 
 /* ------------------------------------------------------------------ */
 /* Sections & navigation                                              */
 /* ------------------------------------------------------------------ */
 
 export const sections: Record<Exclude<SectionId, 'top'>, SectionMeta> = {
-  premise: { id: 'premise', index: '01', title: 'The Premise', accent: 'blue', symbol: 'scales' },
-  tracks: { id: 'tracks', index: '02', title: 'Tracks', accent: 'purple', symbol: 'flask' },
-  format: { id: 'format', index: '03', title: 'Format', accent: 'amber', symbol: 'globe' },
-  timeline: { id: 'timeline', index: '04', title: 'Timeline', accent: 'magenta', symbol: 'cycle' },
+  premise: { id: 'premise', title: 'The Premise' },
+  tracks: { id: 'tracks', title: 'Tracks' },
+  format: { id: 'format', title: 'Format' },
+  timeline: { id: 'timeline', title: 'Timeline' },
   eligibility: {
     id: 'eligibility',
-    index: '05',
     title: 'Who Can Enter',
-    accent: 'orange',
-    symbol: 'document',
   },
   judging: {
     id: 'judging',
-    index: '06',
     title: 'Judging & Prizes',
-    accent: 'green',
-    symbol: 'gavel',
   },
-  hosts: { id: 'hosts', index: '07', title: 'Hosts', accent: 'blue', symbol: 'partnership' },
-  team: { id: 'team', index: '08', title: 'Executives', accent: 'purple', symbol: 'pillar' },
-  faq: { id: 'faq', index: '09', title: 'Questions', accent: 'teal', symbol: 'question' },
-  register: { id: 'register', index: '10', title: 'Register', accent: 'blue', symbol: 'ballot' },
+  hosts: { id: 'hosts', title: 'Hosts' },
+  team: { id: 'team', title: 'Executives' },
+  partners: { id: 'partners', title: 'Partners' },
+  faq: { id: 'faq', title: 'Questions' },
+  register: { id: 'register', title: 'Register' },
 }
 
 export const nav: { label: string; section: SectionId }[] = [
@@ -213,6 +195,7 @@ export const nav: { label: string; section: SectionId }[] = [
   { label: 'Timeline', section: 'timeline' },
   { label: 'Hosts', section: 'hosts' },
   { label: 'Team', section: 'team' },
+  { label: 'Partners', section: 'partners' },
   { label: 'FAQ', section: 'faq' },
 ]
 
@@ -223,20 +206,17 @@ export const nav: { label: string; section: SectionId }[] = [
 export const registration = {
   url: TBA as Maybe<string>,
   /** Shown on the Register button while `url` is TBA. */
-  closedNote: 'Registration opens October 2026',
+  closedNote: 'Registration link to be announced',
 }
 
 export const contact = {
   email: TBA as Maybe<string>,
-  socials: [] as Link[],
+  instagram: { handle: '@gyspc.official', url: 'https://www.instagram.com/gyspc.official/' },
 }
 
 /* ------------------------------------------------------------------ */
-/* §00 Hero                                                           */
+/* Hero                                                           */
 /* ------------------------------------------------------------------ */
-
-/** Order of the multi-colour stripe (nav top, closing band). */
-export const stripe: Accent[] = ['blue', 'green', 'amber', 'magenta', 'teal', 'orange', 'purple']
 
 export const hero = {
   /** The headline is shown as an edit in progress: lead, struck phrase, inserted phrase. */
@@ -246,16 +226,13 @@ export const hero = {
     inserted: 'what we should do.',
   },
   lede: `The ${identity.name} is a global contest for students who can research a scientific question and argue what society should do about it.`,
-  marginNote: 'Every technology is also a policy question.',
   globeLabel:
-    'A slowly turning globe drawn in dots, circled by an orbit carrying the four competition tracks.',
-  issuesLabel: 'On the table',
-  globeHint: 'Drag to turn the globe',
+    'A slowly turning globe drawn in dots, circled by a red arrow carrying the four competition tracks.',
   secondaryCta: { label: 'Read the tracks', section: 'tracks' as SectionId },
 }
 
 /* ------------------------------------------------------------------ */
-/* §01 Premise                                                        */
+/* Premise                                                        */
 /* ------------------------------------------------------------------ */
 
 export const premise = {
@@ -264,7 +241,6 @@ export const premise = {
     'GYSPC asks for both. Entrants research a real scientific or technological issue, then propose a policy response to it.',
     'Both halves are judged — the rigour of the evidence and the judgement of the proposal.',
   ],
-  pullQuote: identity.premise,
   /** The two halves of an entry, as a process. */
   process: [
     { symbol: 'chart', label: 'Evidence', text: 'Research the science or technology.' },
@@ -275,7 +251,7 @@ export const premise = {
 }
 
 /* ------------------------------------------------------------------ */
-/* §02 Tracks                                                         */
+/* Tracks                                                         */
 /* ------------------------------------------------------------------ */
 
 export const tracks: Track[] = [
@@ -283,82 +259,56 @@ export const tracks: Track[] = [
     id: 'ai-digital-society',
     name: 'AI & Digital Society',
     accent: 'purple',
-    sdgs: [4, 9, 16],
     topics: ['deepfakes', 'AI in education', 'algorithmic bias', 'youth AI protections'],
     question: 'When a machine can fake a face, who is responsible for the truth?',
     illustration: 'ai',
     illustrationLabel:
-      'A face drawn as a halftone dot grid labelled “source: unverified”. A red bracket marks half of the face, with the handwritten note “consent?”.',
+      'A portrait split by a sliding line. One side is a real person; the other is the same face rebuilt from red dots and a mesh, labelled “AI-generated”.',
   },
   {
     id: 'bioethics-health',
     name: 'Bioethics & Health',
     accent: 'green',
-    sdgs: [3, 10],
     topics: ['genetic engineering', 'neurotechnology', 'health-data privacy'],
     question: 'If we can edit life, who gets to write the rules?',
     illustration: 'bio',
     illustrationLabel:
-      'A DNA sequence written out as lines of text. One codon is struck through in red and a replacement is inserted above it, like an editor correcting a sentence.',
+      'A turning DNA double helix. One pair is red and circled, labelled “One edited gene”; the rest is unchanged.',
   },
   {
     id: 'climate-environmental-technology',
     name: 'Climate & Environmental Technology',
     accent: 'teal',
-    sdgs: [7, 13],
     topics: ['geoengineering', 'carbon removal', 'climate adaptation'],
     question: 'Who consents to engineering the sky?',
     illustration: 'climate',
     illustrationLabel:
-      'A line chart with a rising curve on a faint grid. A red intervention line branches off and bends the curve downward, annotated “at whose risk?”.',
+      'A plane sprays a red layer of particles high above a city. Most of the sunlight hitting the layer is reflected back to space.',
   },
   {
     id: 'future-society',
     name: 'Future Society',
     accent: 'orange',
-    sdgs: [8, 10, 11],
     topics: ['automation', 'inequality', 'smart cities', 'surveillance'],
     question: 'Who is the smart city smart for?',
     illustration: 'society',
     illustrationLabel:
-      'A top-down street grid with small dots for people. Red dashed sightlines fan out from camera points, and one city block is circled in red.',
+      'A city block seen from above, with one camera watching a crossing. People turn red as they walk through its view.',
   },
 ]
 
-/** Caption over the dither band at the top of the Tracks section. */
-export const signalCaption = 'Signal → decision'
-
-export const tracksFootnote = 'One winner is selected per track.'
-
-/** UN Sustainable Development Goals referenced by the tracks — official names and colours. */
-export const sdgs: Record<number, { name: string; color: string; darkText?: boolean }> = {
-  3: { name: 'Good Health and Well-being', color: '#4C9F38' },
-  4: { name: 'Quality Education', color: '#C5192D' },
-  7: { name: 'Affordable and Clean Energy', color: '#FCC30B', darkText: true },
-  8: { name: 'Decent Work and Economic Growth', color: '#A21942' },
-  9: { name: 'Industry, Innovation and Infrastructure', color: '#FD6925', darkText: true },
-  10: { name: 'Reduced Inequalities', color: '#DD1367' },
-  11: { name: 'Sustainable Cities and Communities', color: '#FD9D24', darkText: true },
-  13: { name: 'Climate Action', color: '#3F7E44' },
-  16: { name: 'Peace, Justice and Strong Institutions', color: '#00689D' },
-}
-
-export const sdgLabel = 'Related UN SDGs'
-export const sdgNote =
-  'SDG links are thematic. GYSPC is an independent student competition, not affiliated with the United Nations.'
+export const tracksNote = 'One winner is selected per track.'
 
 /* ------------------------------------------------------------------ */
-/* §03 Format                                                         */
+/* Format                                                         */
 /* ------------------------------------------------------------------ */
 
 export const format = {
-  figureCaption: 'Competition format',
   stages: [
     {
       id: 'prelim',
       stage: 'Stage 1',
       name: 'Online Preliminary',
-      mode: 'Online',
       facts: [
         { label: 'Where', value: 'Online' },
         { label: 'What happens', value: TBA },
@@ -369,7 +319,6 @@ export const format = {
       id: 'final',
       stage: 'Stage 2',
       name: 'In-person Final',
-      mode: 'In person',
       facts: [
         { label: 'Where', value: 'In person (offsite)' },
         { label: 'Venue', value: TBA },
@@ -380,18 +329,8 @@ export const format = {
 }
 
 /* ------------------------------------------------------------------ */
-/* §04 Timeline                                                       */
+/* Timeline                                                       */
 /* ------------------------------------------------------------------ */
-
-/** Live countdown shown beside the timeline. {label} and {n} are filled in automatically. */
-export const countdown = {
-  before: '{label} in',
-  during: '{label} — now',
-  unit: ['day', 'days'] as const,
-}
-
-export const timelineKey =
-  'Struck through: behind us. Circled: what comes next. Unmarked: still ahead.'
 
 export const timeline: MilestoneInput[] = [
   {
@@ -434,7 +373,7 @@ export const timeline: MilestoneInput[] = [
 ]
 
 /* ------------------------------------------------------------------ */
-/* §05 Eligibility & submission                                       */
+/* Eligibility & submission                                       */
 /* ------------------------------------------------------------------ */
 
 export const eligibility = {
@@ -454,14 +393,11 @@ export const submission = {
   ] satisfies Fact[],
 }
 
-export const rulesNote = 'Full rules will be published when registration opens.'
-
 /* ------------------------------------------------------------------ */
-/* §06 Judging & prizes                                               */
+/* Judging & prizes                                               */
 /* ------------------------------------------------------------------ */
 
 export const judging = {
-  note: 'Both halves are scored: the science and the policy.',
   /** e.g. ['Scientific accuracy', 'Feasibility of the policy'] — empty list shows TBA. */
   criteria: [] as string[],
   /** Judges block stays hidden until at least one judge is listed. */
@@ -472,69 +408,56 @@ export const judging = {
 export const prizes: Prize[] = []
 
 /* ------------------------------------------------------------------ */
-/* §08 Executives                                                     */
+/* Executives                                                     */
 /* ------------------------------------------------------------------ */
 
 /**
  * To add a photo: put the image in public/team/ and set `photo: '/team/<file>.webp'`.
  * Square headshots (around 480×480) work best.
  */
-export const executivesRolesLabel = 'GYSPC'
-
-export const executives: { heading: string; headingKo?: string; people: Executive[] }[] = [
-  {
-    heading: 'Competition Directors',
-    headingKo: '대회 공동운영위원장',
-    people: [
-      {
-        name: 'Ryan Ahn',
-        position: 'Founder & Executive Director',
-        affiliation: 'STEMise',
-        roles: [
-          { en: 'Competition Director', ko: '대회 공동운영위원장' },
-          { en: 'Tech Department' },
-        ],
-        photo: '/team/ryan-ahn.webp',
-      },
-      {
-        name: 'Joseph Kang',
-        position: 'Vice Chairman',
-        affiliation: 'IES Global Foundation',
-        roles: [{ en: 'Competition Director', ko: '대회 공동운영위원장' }],
-        photo: '/team/joseph-kang.webp',
-      },
-    ],
-  },
-  {
-    heading: 'Executive Team',
-    people: [
-      {
-        name: 'Sean Jiho Han',
-        position: 'President',
-        affiliation: 'IES Global Foundation',
-        roles: [{ en: 'Deputy Executive Director', ko: '부운영위원장' }],
-        photo: '/team/sean-han.webp',
-      },
-      {
-        name: 'Ryan Cha',
-        position: 'President',
-        affiliation: 'IES Korea',
-        roles: [{ en: 'Logistics Department', ko: '운영기획본부장' }],
-        photo: '/team/ryan-cha.webp',
-      },
-      {
-        name: 'Jaehoo Lee',
-        position: 'Business Analyst',
-        affiliation: 'IES Global Foundation',
-        roles: [{ en: 'Public Relations Department', ko: '대외협력홍보본부장' }],
-        photo: '/team/jaehoo-lee.webp',
-      },
-    ],
-  },
+/** Two rows: directors first and larger, then the rest of the team. */
+export const executives: Executive[][] = [
+  [
+    {
+      name: 'Joseph Kang',
+      position: 'Vice Chairman',
+      affiliation: 'IES Global Foundation',
+      roles: [{ en: 'Competition Director', ko: '대회 공동운영위원장' }],
+      photo: '/team/joseph-kang.webp',
+    },
+    {
+      name: 'Ryan Ahn',
+      position: 'Founder & Executive Director',
+      affiliation: 'STEMise',
+      roles: [{ en: 'Competition Director', ko: '대회 공동운영위원장' }, { en: 'Tech Department' }],
+      photo: '/team/ryan-ahn.webp',
+    },
+  ],
+  [
+    {
+      name: 'Sean Jiho Han',
+      position: 'President',
+      affiliation: 'IES Global Foundation',
+      roles: [{ en: 'Deputy Executive Director', ko: '부운영위원장' }],
+      photo: '/team/sean-han.webp',
+    },
+    {
+      name: 'Ryan Cha',
+      position: 'President',
+      affiliation: 'IES Korea',
+      roles: [{ en: 'Co-Deputy Executive Director', ko: '공동 부운영위원장' }],
+      photo: '/team/ryan-cha.webp',
+    },
+    {
+      name: 'Ryan Sohn',
+      roles: [{ en: 'Logistics Department', ko: '운영기획본부장' }],
+      photo: TBA,
+    },
+  ],
 ]
 
 /* ------------------------------------------------------------------ */
-/* §09 FAQ                                                            */
+/* FAQ                                                            */
 /* ------------------------------------------------------------------ */
 
 export const faq: FAQItem[] = [
@@ -547,20 +470,18 @@ export const faq: FAQItem[] = [
 ]
 
 /* ------------------------------------------------------------------ */
-/* §10 Closing band & footer                                          */
+/* Closing band & footer                                          */
 /* ------------------------------------------------------------------ */
 
 export const closing = {
   line: 'The future needs people who can read both the data and the room.',
-  crowdLabel: 'A crowd of people of many heights, in every colour of the palette.',
+  instagram: 'Follow along for announcements and deadlines.',
 }
 
 export const footer = {
-  columns: {
-    competition: { heading: 'Competition', sections: ['tracks', 'timeline', 'faq'] as SectionId[] },
-    hosts: { heading: 'Hosts' },
-    contact: { heading: 'Contact' },
-  },
+  explore: 'Explore',
+  hosts: 'Hosts',
+  contact: 'Contact',
   copyrightYear: 2026,
 }
 
@@ -596,15 +517,14 @@ export function withStatus(items: MilestoneInput[], today: Date = new Date()): M
   }))
 }
 
-const regOpen = timeline.find((m) => m.id === 'reg-open')
+const finals = timeline.find((m) => m.id === 'finals')
 
-/** e.g. GLOBAL · HYBRID · 4 TRACKS · REGISTRATION OPENS OCT 2026 */
+/** e.g. Global · Hybrid · 4 tracks · Finals Feb 2027 */
 export const heroDataLine = [
   'Global',
   'Hybrid',
   `${tracks.length} tracks`,
-  regOpen?.shortDate ? `Registration opens ${regOpen.shortDate}` : undefined,
+  finals?.shortDate ? `Finals ${finals.shortDate}` : undefined,
 ]
   .filter(Boolean)
   .join(' · ')
-  .toUpperCase()

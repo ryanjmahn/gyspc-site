@@ -7,14 +7,12 @@ type Props = {
   label: string
   /** Colours of the satellites on the orbit — one per track. */
   satellites: Accent[]
-  /** Index of a satellite to emphasise (e.g. while its track is hovered in the legend). */
-  active?: number | null
 }
 
 const DEG = Math.PI / 180
-const TILT = -18 * DEG // axial tilt towards the viewer
+const TILT = 8 * DEG // axial tilt towards the viewer
 const ORBIT_TILT = -16 * DEG // orbit plane rotation on screen
-const START = 95 * DEG // opens over Asia
+const START = 112 * DEG // opens over Asia
 const AUTO_SPIN = 0.00012 // radians per ms (~7° per second)
 
 /** Unit vectors for every land dot, loaded after first paint so the map data stays out of the main bundle. */
@@ -39,8 +37,9 @@ function readColors(el: HTMLElement, satellites: Accent[]) {
   const v = (name: string) => cs.getPropertyValue(name).trim()
   return {
     ink: v('--ink'),
-    soft: v('--ink-soft'),
-    ocean: v('--t-blue'),
+    ocean: v('--globe'),
+    lit: v('--globe-lit'),
+    arrow: v('--red'),
     grid: v('--grid-line'),
     hair: v('--hairline-color'),
     sats: satellites.map((a) => v(`--c-${a}`)),
@@ -48,32 +47,28 @@ function readColors(el: HTMLElement, satellites: Accent[]) {
 }
 
 /**
- * A dot-matrix globe (Natural Earth land) circled by an orbit carrying one satellite per track.
+ * The logo's globe: dot-matrix land (Natural Earth) circled by a red arrow carrying one satellite per track.
  * Turns slowly on its own; drag (or use ←/→ when focused) to spin it. No auto-spin under reduced motion.
  */
-export function Globe({ label, satellites, active = null }: Props) {
+export function Globe({ label, satellites }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
-  const activeRef = useRef(active)
   const reduced = useReducedMotion()
-
-  useEffect(() => {
-    activeRef.current = active
-  }, [active])
 
   useEffect(() => {
     const canvas = ref.current
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
 
-    let colors = readColors(canvas, satellites)
+    const colors = readColors(canvas, satellites)
     let land: Float32Array | null = landCache
     let W = 0
     let H = 0
     let raf = 0
     let visible = true
-    let spin = START
+    let spin = reduced ? START : START - 1 // the opening flick turns it about 1 radian
     let orbit = 0.6
-    let velocity = 0 // radians per ms, from dragging
+    let velocity = reduced ? 0 : 0.006 // radians per ms; opens with a flick, then from dragging
+    let grow = reduced ? 1 : 0 // how much of the arrow has been drawn
     let dragging = false
     let lastX = 0
     let lastT = 0
@@ -110,36 +105,52 @@ export function Globe({ label, satellites, active = null }: Props) {
           front: Math.sin(a) > 0,
         }
       }
-      const drawOrbit = (from: number, to: number) => {
+      // The arrow ends at TIP; while opening, its head travels the whole orbit to get there.
+      const TIP = 0.85
+      const tipAt = TIP + Math.PI * 2 * (1 - grow)
+      const drawOrbit = (front: boolean) => {
         ctx.beginPath()
-        for (let a = from; a <= to + 0.001; a += 0.05) {
+        let pen = false
+        for (let a = tipAt; a <= TIP + Math.PI * 2; a += 0.03) {
           const p = orbitPoint(a)
-          if (a === from) ctx.moveTo(p.x, p.y)
-          else ctx.lineTo(p.x, p.y)
+          if (p.front !== front) {
+            pen = false
+            continue
+          }
+          if (pen) ctx.lineTo(p.x, p.y)
+          else ctx.moveTo(p.x, p.y)
+          pen = true
         }
-        ctx.strokeStyle = colors.soft
-        ctx.lineWidth = 1
-        ctx.setLineDash([3, 5])
+        ctx.strokeStyle = colors.arrow
+        ctx.lineWidth = R / 26
+        ctx.lineCap = 'round'
         ctx.stroke()
-        ctx.setLineDash([])
+      }
+      const drawArrowhead = () => {
+        const tip = orbitPoint(tipAt)
+        const tail = orbitPoint(tipAt + 0.18)
+        const angle = Math.atan2(tip.y - tail.y, tip.x - tail.x)
+        const size = R / 7
+        ctx.save()
+        ctx.translate(tip.x, tip.y)
+        ctx.rotate(angle)
+        ctx.beginPath()
+        ctx.moveTo(size, 0)
+        ctx.lineTo(-size * 0.7, -size * 0.65)
+        ctx.lineTo(-size * 0.7, size * 0.65)
+        ctx.closePath()
+        ctx.fillStyle = colors.arrow
+        ctx.fill()
+        ctx.restore()
       }
       const sats = colors.sats.map((c, i) => ({
         c,
-        i,
         ...orbitPoint(orbit + (i * Math.PI * 2) / colors.sats.length),
       }))
       const drawSats = (front: boolean) => {
         for (const s of sats) {
           if (s.front !== front) continue
-          const on = activeRef.current === s.i
-          const r = (front ? 6 : 4.5) * (on ? 1.7 : 1)
-          if (on) {
-            ctx.beginPath()
-            ctx.arc(s.x, s.y, r + 6, 0, Math.PI * 2)
-            ctx.strokeStyle = s.c
-            ctx.lineWidth = 1.5
-            ctx.stroke()
-          }
+          const r = (front ? R / 32 : R / 42) * Math.max(0, grow * 4 - 3)
           ctx.beginPath()
           ctx.arc(s.x, s.y, r, 0, Math.PI * 2)
           ctx.fillStyle = s.c
@@ -147,16 +158,23 @@ export function Globe({ label, satellites, active = null }: Props) {
         }
       }
 
-      drawOrbit(Math.PI, Math.PI * 2)
+      drawOrbit(false)
+      if (!orbitPoint(tipAt).front) drawArrowhead()
       drawSats(false)
 
       // Ocean disc + rim.
       ctx.beginPath()
       ctx.arc(cx, cy, R, 0, Math.PI * 2)
-      ctx.fillStyle = colors.ocean
+      const lit = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.5, 0, cx, cy, R)
+      lit.addColorStop(0, colors.lit)
+      lit.addColorStop(1, colors.ocean)
+      ctx.fillStyle = lit
+      ctx.shadowColor = colors.lit
+      ctx.shadowBlur = R * 0.2 // atmosphere
       ctx.fill()
+      ctx.shadowBlur = 0
       ctx.strokeStyle = colors.hair
-      ctx.lineWidth = 1
+      ctx.lineWidth = 1.5
       ctx.stroke()
 
       const project = (x: number, y: number, z: number) => {
@@ -203,11 +221,11 @@ export function Globe({ label, satellites, active = null }: Props) {
       // Land dots, fading towards the limb.
       if (land) {
         ctx.fillStyle = colors.ink
-        const r = Math.max(0.9, R / 110)
+        const r = Math.max(1.1, R / 92)
         for (let j = 0; j < land.length; j += 3) {
           const p = project(land[j], land[j + 1], land[j + 2])
           if (p.z <= 0.02) continue
-          ctx.globalAlpha = 0.25 + 0.75 * p.z
+          ctx.globalAlpha = 0.45 + 0.55 * p.z
           ctx.beginPath()
           ctx.arc(p.x, p.y, r * (0.6 + 0.4 * p.z), 0, Math.PI * 2)
           ctx.fill()
@@ -215,7 +233,8 @@ export function Globe({ label, satellites, active = null }: Props) {
         ctx.globalAlpha = 1
       }
 
-      drawOrbit(0, Math.PI)
+      drawOrbit(true)
+      if (orbitPoint(tipAt).front) drawArrowhead()
       drawSats(true)
     }
 
@@ -223,11 +242,13 @@ export function Globe({ label, satellites, active = null }: Props) {
       const dt = Math.min(now - prev, 50)
       prev = now
       if (visible) {
+        // Eased approach: fast round the back, settling into place.
+        if (grow < 1) grow = grow > 0.999 ? 1 : grow + (1 - grow) * dt * 0.0016
         if (!dragging) {
           spin += (reduced ? 0 : AUTO_SPIN) * dt + velocity * dt
           velocity *= Math.pow(0.994, dt) // inertia after a flick
           if (Math.abs(velocity) < 1e-6) velocity = 0
-          if (!reduced) orbit += 0.00018 * dt
+          if (!reduced) orbit -= 0.00018 * dt // the way the arrow points
         }
         draw()
       }
@@ -277,11 +298,6 @@ export function Globe({ label, satellites, active = null }: Props) {
     ro.observe(canvas)
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
     io.observe(canvas)
-    const mql = window.matchMedia('(prefers-color-scheme: dark)')
-    const onTheme = () => {
-      colors = readColors(canvas, satellites)
-    }
-    mql.addEventListener('change', onTheme)
 
     if (!land) loadLand().then((l) => (land = l))
     raf = requestAnimationFrame(loop)
@@ -290,7 +306,6 @@ export function Globe({ label, satellites, active = null }: Props) {
       cancelAnimationFrame(raf)
       ro.disconnect()
       io.disconnect()
-      mql.removeEventListener('change', onTheme)
       canvas.removeEventListener('pointerdown', onDown)
       canvas.removeEventListener('pointermove', onMove)
       canvas.removeEventListener('pointerup', onUp)

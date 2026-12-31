@@ -1,6 +1,6 @@
 import { Reveal } from '../components/Reveal'
 import { SectionHeader } from '../components/SectionHeader'
-import { executives, executivesRolesLabel, isTBA, sections, type Executive } from '../content/site'
+import { executives, isTBA, sections, type Executive } from '../content/site'
 import styles from './Team.module.css'
 
 const initials = (name: string) =>
@@ -41,15 +41,14 @@ function Portrait({ person }: { person: Executive }) {
 }
 
 function Person({ person, index }: { person: Executive; index: number }) {
-  const org = person.affiliation.startsWith('STEMise') ? styles.stemise : styles.ies
+  const org = person.affiliation?.startsWith('STEMise') ? styles.stemise : styles.ies
   return (
     <Reveal as="li" index={index} className={styles.person}>
       <Portrait person={person} />
       <div className={styles.caption}>
-        <h4 className={styles.name}>{person.name}</h4>
-        <p className={styles.position}>{person.position}</p>
-        <p className={`${styles.org} ${org}`}>{person.affiliation}</p>
-        <p className={styles.rolesLabel}>{executivesRolesLabel}</p>
+        <h3 className={styles.name}>{person.name}</h3>
+        {person.position ? <p className={styles.position}>{person.position}</p> : null}
+        {person.affiliation ? <p className={`${styles.org} ${org}`}>{person.affiliation}</p> : null}
         <ul className={styles.roles}>
           {person.roles.map((r) => (
             <li key={r.en}>
@@ -67,29 +66,19 @@ function Person({ person, index }: { person: Executive; index: number }) {
   )
 }
 
-/** §08 — the executive committee as a masthead: directors large, the team beneath. */
+/** the executive committee as a masthead: directors large, the team beneath. */
 export function Team() {
-  const { id, index, title, accent, symbol } = sections.team
+  const { id, title } = sections.team
   return (
-    <section id={id} className={`section accent-${accent}`} aria-labelledby={`${id}-title`}>
+    <section id={id} className="section" aria-labelledby={`${id}-title`}>
       <div className="container">
-        <SectionHeader index={index} title={title} id={`${id}-title`} symbol={symbol} />
-        {executives.map((group, gi) => (
-          <div key={group.heading} className={styles.group}>
-            <h3 className={styles.groupHead}>
-              {group.heading}
-              {group.headingKo ? (
-                <span className={styles.groupKo} lang="ko">
-                  {group.headingKo}
-                </span>
-              ) : null}
-            </h3>
-            <ul className={`${styles.people} ${gi === 0 ? styles.lead : styles.rest}`}>
-              {group.people.map((p, i) => (
-                <Person key={p.name} person={p} index={i} />
-              ))}
-            </ul>
-          </div>
+        <SectionHeader id={id} title={title} />
+        {executives.map((people, row) => (
+          <ul key={row} className={`${styles.people} ${row === 0 ? styles.lead : styles.rest}`}>
+            {people.map((p, i) => (
+              <Person key={p.name} person={p} index={i} />
+            ))}
+          </ul>
         ))}
       </div>
     </section>

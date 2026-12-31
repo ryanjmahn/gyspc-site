@@ -1,7 +1,6 @@
 import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
 import { useEffect } from 'react'
 import { Footer } from './components/Footer'
-import { IssuesBelt } from './components/IssuesBelt'
 import { Nav } from './components/Nav'
 import { ClosingCTA } from './sections/ClosingCTA'
 import { Eligibility } from './sections/Eligibility'
@@ -11,6 +10,7 @@ import { Hero } from './sections/Hero'
 import { Hosts } from './sections/Hosts'
 import { Judging } from './sections/Judging'
 import { Team } from './sections/Team'
+import { Partners } from './sections/Partners'
 import { Premise } from './sections/Premise'
 import { Timeline } from './sections/Timeline'
 import { Tracks } from './sections/Tracks'
@@ -34,7 +34,6 @@ export default function App() {
         <Nav />
         <main id="main" tabIndex={-1}>
           <Hero />
-          <IssuesBelt />
           <Premise />
           <Tracks />
           <Format />
@@ -43,6 +42,7 @@ export default function App() {
           <Judging />
           <Hosts />
           <Team />
+          <Partners />
           <FAQ />
           <ClosingCTA />
         </main>

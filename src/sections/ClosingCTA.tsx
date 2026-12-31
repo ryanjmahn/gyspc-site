@@ -1,45 +1,35 @@
-import { Crowd } from '../components/Crowd'
-import { DitherField } from '../components/DitherField'
-import { PolicySymbol } from '../components/PolicySymbol'
+import { Button } from '../components/Button'
+import { InstagramIcon } from '../components/InstagramIcon'
 import { RegisterButton } from '../components/RegisterButton'
-import { Stripe } from '../components/Stripe'
-import { TBA } from '../components/TBA'
-import { closing, contact, isTBA, sections } from '../content/site'
+import { closing, contact, identity, isTBA, sections } from '../content/site'
 import styles from './ClosingCTA.module.css'
 
-/** §09 — full-width closing band: one line, register, contact. */
+/** Two panels: register, and follow on Instagram. */
 export function ClosingCTA() {
-  const { id, index, accent, symbol } = sections.register
+  const { id } = sections.register
   return (
-    <section
-      id={id}
-      className={`band accent-${accent} ${styles.band}`}
-      aria-labelledby={`${id}-title`}
-    >
-      <DitherField className={styles.field} height="100%" density={0.3} particles={40} />
-      <div className={`container ${styles.inner}`}>
-        <p className={styles.index}>
-          <PolicySymbol name={symbol} size={26} className={styles.symbol} />§{index}
-        </p>
-        <h2 id={`${id}-title`} className={styles.line}>
-          {closing.line}
-        </h2>
-        <div className={styles.actions}>
-          <RegisterButton />
-          <p className={styles.contact}>
-            <span className="label">Contact</span>{' '}
-            {isTBA(contact.email) ? (
-              <TBA label="email" />
-            ) : (
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            )}
-          </p>
+    <section id={id} className={styles.section} aria-labelledby={`${id}-title`}>
+      <div className={`container ${styles.grid}`}>
+        <div className={`panel-dark ${styles.panel}`}>
+          <h2 id={`${id}-title`} className={styles.line}>
+            {closing.line}
+          </h2>
+          <div className={styles.actions}>
+            <RegisterButton />
+            {isTBA(contact.email) ? null : <a href={`mailto:${contact.email}`}>{contact.email}</a>}
+          </div>
+        </div>
+        <div className={`${styles.panel} ${styles.instagram}`}>
+          <img src={identity.logo} alt="" width={150} height={150} />
+          <div>
+            <h3 className={styles.handle}>{contact.instagram.handle}</h3>
+            <p>{closing.instagram}</p>
+          </div>
+          <Button href={contact.instagram.url}>
+            <InstagramIcon /> Follow on Instagram
+          </Button>
         </div>
       </div>
-      <div className={`container ${styles.crowd}`}>
-        <Crowd label={closing.crowdLabel} />
-      </div>
-      <Stripe />
     </section>
   )
 }

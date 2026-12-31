@@ -1,56 +1,44 @@
-import { contact, footer, hosts, identity, isTBA, sections } from '../content/site'
+import { contact, footer, hosts, identity, isTBA, nav } from '../content/site'
 import { HostMark } from './HostMark'
-import { TBA } from './TBA'
+import { InstagramIcon } from './InstagramIcon'
+import { MaybeText } from './TBA'
 import styles from './Footer.module.css'
 
 export function Footer() {
-  const { competition, hosts: hostsCol, contact: contactCol } = footer.columns
-  const hostNames = hosts.map((h) => h.name).join(' × ')
-
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div className={styles.brand}>
-          <p className={styles.wordmark}>{identity.shortName}</p>
-          <p className={styles.name}>{identity.name}</p>
-          <p className={styles.hosted}>
-            <span className="label">Hosted by</span>
-            {hosts.map((h, i) => (
-              <span key={h.id} className={styles.hostItem}>
-                {i > 0 ? (
-                  <span className={styles.times} aria-label="and">
-                    ×
-                  </span>
-                ) : null}
-                <HostMark host={h} />
-              </span>
-            ))}
-          </p>
+          <img src={identity.logo} alt="" width={150} height={150} />
+          <div>
+            <p className={styles.wordmark}>{identity.shortName}</p>
+            <p>{identity.name}</p>
+          </div>
         </div>
 
-        <nav className={styles.col} aria-labelledby="f-competition">
-          <h2 id="f-competition" className={styles.heading}>
-            {competition.heading}
+        <nav aria-labelledby="f-explore">
+          <h2 id="f-explore" className={styles.heading}>
+            {footer.explore}
           </h2>
-          <ul>
-            {competition.sections.map((id) => (
-              <li key={id}>
-                <a href={`#${id}`}>{id === 'top' ? identity.shortName : sections[id].title}</a>
+          <ul className={styles.explore}>
+            {nav.map((n) => (
+              <li key={n.section}>
+                <a href={`#${n.section}`}>{n.label}</a>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className={styles.col}>
-          <h2 className={styles.heading}>{hostsCol.heading}</h2>
+        <div>
+          <h2 className={styles.heading}>{footer.hosts}</h2>
           <ul>
             {hosts.map((h) => (
-              <li key={h.id} className={h.id === 'stemise' ? styles.stemise : undefined}>
+              <li key={h.id}>
                 {isTBA(h.url) ? (
-                  <span>{h.shortName}</span>
+                  <HostMark host={h} />
                 ) : (
                   <a href={h.url} target="_blank" rel="noopener noreferrer">
-                    {h.shortName}
+                    <HostMark host={h} />
                   </a>
                 )}
               </li>
@@ -58,40 +46,35 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className={styles.col}>
-          <h2 className={styles.heading}>{contactCol.heading}</h2>
+        <div>
+          <h2 className={styles.heading}>{footer.contact}</h2>
           <ul>
+            <li>
+              <a
+                className={styles.instagram}
+                href={contact.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <InstagramIcon /> {contact.instagram.handle}
+              </a>
+            </li>
             <li>
               {isTBA(contact.email) ? (
                 <>
-                  Email <TBA />
+                  Email: <MaybeText value={contact.email} />
                 </>
               ) : (
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
               )}
             </li>
-            {contact.socials.length === 0 ? (
-              <li>
-                Socials <TBA />
-              </li>
-            ) : (
-              contact.socials.map((s) => (
-                <li key={s.href}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer">
-                    {s.label}
-                  </a>
-                </li>
-              ))
-            )}
           </ul>
         </div>
       </div>
 
-      <div className={`container ${styles.bottom}`}>
-        <p>
-          © {footer.copyrightYear} {identity.shortName} · Hosted by {hostNames}
-        </p>
-      </div>
+      <p className={`container ${styles.bottom}`}>
+        © {footer.copyrightYear} {identity.name}
+      </p>
     </footer>
   )
 }

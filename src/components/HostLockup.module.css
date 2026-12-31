@@ -1,0 +1,111 @@
+.lockup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+  width: 100%;
+  font-size: clamp(1.35rem, 6vw, 4.5rem);
+}
+
+.lockup > span > span {
+  font-size: inherit;
+  letter-spacing: -0.04em;
+}
+
+.left,
+.right {
+  display: flex;
+}
+
+.cross {
+  width: 0.7em;
+  flex: none;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* Waits off to the sides until scrolled into view; without motion it is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .lockup {
+    --state: paused;
+  }
+
+  .play {
+    --state: running;
+  }
+
+  .left {
+    --from: -60vw;
+    --hit: 0.12em;
+    --turn: -540deg;
+  }
+
+  .right {
+    --from: 60vw;
+    --hit: -0.12em;
+    --turn: 540deg;
+  }
+
+  .left,
+  .right {
+    animation: meet 1300ms backwards var(--state);
+  }
+
+  .left img,
+  .right img {
+    animation: roll 1300ms cubic-bezier(0.3, 0, 0.2, 1) backwards var(--state);
+  }
+
+  .cross {
+    animation: land 700ms 650ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards var(--state);
+  }
+
+  .cross path {
+    stroke-dasharray: 1;
+    animation: draw 260ms 650ms ease-out backwards var(--state);
+  }
+
+  .cross path + path {
+    animation-delay: 800ms;
+  }
+}
+
+/* In fast, touch, knock back, settle. */
+@keyframes meet {
+  from {
+    opacity: 0;
+    translate: var(--from);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.6);
+  }
+  50% {
+    opacity: 1;
+    translate: var(--hit);
+    animation-timing-function: ease-out;
+  }
+  70% {
+    translate: calc(var(--hit) * -2);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@keyframes roll {
+  from {
+    rotate: var(--turn);
+  }
+}
+
+@keyframes land {
+  from {
+    scale: 2.4;
+    rotate: -180deg;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}

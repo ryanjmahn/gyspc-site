@@ -1,50 +1,44 @@
-import { m } from 'framer-motion'
+import { m, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { useRef } from 'react'
 import { PolicySymbol } from '../components/PolicySymbol'
 import { Reveal } from '../components/Reveal'
-import { SectionHeader } from '../components/SectionHeader'
 import { premise, sections } from '../content/site'
-import { useInViewOnce } from '../hooks/useInViewOnce'
+import { useReducedMotion } from '../hooks/useReducedMotion'
 import styles from './Premise.module.css'
 
-/** §01 — short manifesto in the main column, the premise as a large pull quote in the margin. */
+const words = premise.manifesto.join(' ').split(' ')
+
+function Word({ word, at, progress }: { word: string; at: number; progress: MotionValue<number> }) {
+  const opacity = useTransform(progress, [at, at + 0.08], [0.18, 1])
+  return <m.span style={{ opacity }}>{word} </m.span>
+}
+
+/** What the competition is, lit word by word as it's scrolled through, then how an entry works. */
 export function Premise() {
-  const { id, index, title, accent, symbol } = sections.premise
-  const quoteRef = useRef<HTMLElement>(null)
-  const { play, reduced } = useInViewOnce(quoteRef, 0.4)
+  const { id, title } = sections.premise
+  const ref = useRef<HTMLParagraphElement>(null)
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.55'] })
 
   return (
-    <section id={id} className={`section band accent-${accent}`} aria-labelledby={`${id}-title`}>
+    <section id={id} className="section" aria-labelledby={`${id}-title`}>
       <div className="container">
-        <SectionHeader index={index} title={title} id={`${id}-title`} symbol={symbol} />
-        <div className={styles.grid}>
-          <Reveal className={styles.manifesto}>
-            {premise.manifesto.map((sentence, i) => (
-              <p key={i} className={i === 0 ? styles.first : undefined}>
-                {sentence}
-              </p>
-            ))}
-          </Reveal>
-          <m.figure
-            key={reduced ? 'static' : 'animated'}
-            ref={quoteRef}
-            className={styles.quote}
-            initial={reduced ? false : { opacity: 0 }}
-            animate={play ? { opacity: 1 } : undefined}
-            transition={{ delay: 0.15, duration: 0.6 }}
-          >
-            <blockquote>
-              <p>{premise.pullQuote}</p>
-            </blockquote>
-          </m.figure>
-        </div>
+        <h2 id={`${id}-title`} className="sr-only">
+          {title}
+        </h2>
+        <p ref={ref} className={styles.statement}>
+          {reduced
+            ? words.join(' ')
+            : words.map((w, i) => (
+                <Word key={i} word={w} at={(i / words.length) * 0.92} progress={scrollYProgress} />
+              ))}
+        </p>
         <ol className={styles.process} aria-label="How an entry works">
           {premise.process.map((step, i) => (
-            <Reveal as="li" index={i} key={step.label} className={styles.step}>
+            <Reveal as="li" index={i * 1.5} key={step.label} className={styles.step}>
               <span className={styles.stepIcon}>
                 <PolicySymbol name={step.symbol} size={26} />
               </span>
-              <span className={styles.stepNo}>{String(i + 1).padStart(2, '0')}</span>
               <strong className={styles.stepLabel}>{step.label}</strong>
               <span className={styles.stepText}>{step.text}</span>
             </Reveal>

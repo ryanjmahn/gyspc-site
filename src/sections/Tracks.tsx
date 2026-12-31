@@ -1,98 +1,41 @@
 import { useRef } from 'react'
-import { DitherField } from '../components/DitherField'
-import { SdgTiles } from '../components/SdgTiles'
 import { SectionHeader } from '../components/SectionHeader'
-import {
-  sdgNote,
-  sections,
-  signalCaption,
-  tracks,
-  tracksFootnote,
-  type Track,
-} from '../content/site'
-import { useHydrated } from '../hooks/useHydrated'
+import { TrackDiagram } from '../components/TrackDiagram'
+import { sections, tracks, tracksNote, type Track } from '../content/site'
 import { useInViewOnce } from '../hooks/useInViewOnce'
-import { illustrations } from '../illustrations'
 import styles from './Tracks.module.css'
 
-function TrackRow({ track, index }: { track: Track; index: number }) {
+function TrackCard({ track }: { track: Track }) {
   const ref = useRef<HTMLLIElement>(null)
-  const { play, reduced } = useInViewOnce(ref, 0.3)
-  const Illustration = illustrations[track.illustration]
-  const hydrated = useHydrated()
-  const titleId = `track-${track.id}-title`
-
+  const { play } = useInViewOnce(ref, 0.5)
   return (
-    <li
-      ref={ref}
-      id={`track-${track.id}`}
-      className={`${styles.track} accent-${track.accent} ${index % 2 ? styles.flip : ''}`}
-      aria-labelledby={titleId}
-    >
+    <li ref={ref} className={`panel-dark accent-${track.accent} ${styles.track}`}>
       <div className={styles.text}>
-        <p className={styles.trackNo}>Track {String(index + 1).padStart(2, '0')}</p>
-        <h3 id={titleId} className={styles.name}>
-          {track.name}
-        </h3>
+        <h3 className={styles.name}>{track.name}</h3>
+        <p className={styles.question}>{track.question}</p>
         <p className={styles.topics}>
           <span className="sr-only">Topics: </span>
-          {track.topics.map((t, i) => (
-            <span key={t}>
-              {i > 0 ? <span className={styles.sep}> / </span> : null}
-              <span className={styles.topic}>{t}</span>
-            </span>
-          ))}
+          {track.topics.join(', ')}
         </p>
-        <p className={styles.question}>{track.question}</p>
-        <SdgTiles goals={track.sdgs} />
       </div>
-      <figure className={styles.figure}>
-        {hydrated ? (
-          <Illustration label={track.illustrationLabel} play={play} reduced={reduced} />
-        ) : (
-          <div
-            className={styles.illustrationSlot}
-            role="img"
-            aria-label={track.illustrationLabel}
-          />
-        )}
-      </figure>
+      <TrackDiagram id={track.illustration} label={track.illustrationLabel} play={play} />
     </li>
   )
 }
 
-/** §02 — not a card grid: a vertical list of tracks, illustration alternating sides. */
+/** One card per track; on larger screens each slides over the one before. */
 export function Tracks() {
-  const { id, index, title, accent, symbol } = sections.tracks
+  const { id, title } = sections.tracks
   return (
-    <section id={id} className={`section accent-${accent}`} aria-labelledby={`${id}-title`}>
-      <div className={styles.signal}>
-        <DitherField height="8.5rem" density={0.42} particles={70} />
-        <p className={`container ${styles.signalCaption}`} aria-hidden="true">
-          <span>{signalCaption}</span>
-        </p>
-      </div>
+    <section id={id} className="section" aria-labelledby={`${id}-title`}>
       <div className="container">
-        <SectionHeader index={index} title={title} id={`${id}-title`} symbol={symbol} />
-        <p className={styles.caption}>
-          {tracks.length} tracks
-          <sup>
-            <a href="#tracks-footnote" aria-label="Footnote 1">
-              1
-            </a>
-          </sup>
-        </p>
-        <ol className={styles.list}>
-          {tracks.map((t, i) => (
-            <TrackRow key={t.id} track={t} index={i} />
+        <SectionHeader id={id} title={title} />
+        <ul className={styles.list}>
+          {tracks.map((t) => (
+            <TrackCard key={t.id} track={t} />
           ))}
-        </ol>
-        <p id="tracks-footnote" className={styles.footnote}>
-          <sup>1</sup> {tracksFootnote}
-        </p>
-        <p id="sdg-note" className={styles.footnote}>
-          <sup>2</sup> {sdgNote}
-        </p>
+        </ul>
+        <p className={styles.note}>{tracksNote}</p>
       </div>
     </section>
   )

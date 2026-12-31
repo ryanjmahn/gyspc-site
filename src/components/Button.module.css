@@ -16,7 +16,12 @@
   transition:
     background-color var(--t-fast) var(--ease),
     color var(--t-fast) var(--ease),
-    border-color var(--t-fast) var(--ease);
+    border-color var(--t-fast) var(--ease),
+    scale var(--t-fast) var(--ease);
+}
+
+.button:active {
+  scale: 0.96;
 }
 
 .button:hover {
@@ -24,13 +29,12 @@
 }
 
 .primary {
-  background: var(--mark);
-  color: var(--on-mark);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .primary:hover {
-  background: var(--ink);
-  color: var(--paper);
+  background: color-mix(in srgb, var(--ink) 82%, var(--paper));
 }
 
 .ghost {
@@ -50,15 +54,15 @@
   display: inline-flex;
 }
 
-/* Inactive until a registration link exists: keeps the mark fill so the CTA still reads,
+/* Inactive until a registration link exists: keeps the ink fill so the CTA still reads,
    but the cursor and tooltip say it isn't live yet. */
 .disabled {
   cursor: not-allowed;
 }
 
 .disabled.primary:hover {
-  background: var(--mark);
-  color: var(--on-mark);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .tip {
@@ -66,12 +70,11 @@
   top: calc(100% + 8px);
   right: 0;
   padding: 6px 10px;
+  border-radius: 8px;
   background: var(--ink);
   color: var(--paper);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs--2);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
   translate: 0 -4px;

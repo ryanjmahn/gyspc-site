@@ -30,17 +30,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Faint paper grain: SVG noise, fixed, well under 3% opacity. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.018;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 h1,
 h2,
 h3,
@@ -65,10 +54,9 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-serif);
   font-weight: 500;
   line-height: var(--lh-snug);
-  font-optical-sizing: auto;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -127,7 +115,7 @@ svg {
   background: var(--ink);
   color: var(--paper);
   padding: var(--s-1) var(--s-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs--1);
 }
 
@@ -146,84 +134,57 @@ svg {
 
 .section {
   padding-block: var(--section-pad);
-  scroll-margin-top: var(--nav-h-compact);
+  scroll-margin-top: var(--nav-h);
 }
 
+/* Alternate sections sit on a rounded panel inset from the page edge. */
 .band {
-  background: var(--tint);
+  --inset: clamp(0.5rem, 2vw, 1.5rem);
+  margin-inline: var(--inset);
+  border-radius: var(--radius-panel);
+  background: var(--paper-2);
 }
 
-/* Section accents: each section picks one colour from the global palette. */
-.accent-blue {
-  --accent: var(--c-blue);
-  --tint: var(--t-blue);
+/* Keep band content in line with the sections around it. */
+.band > .container {
+  max-width: calc(var(--page-max) - 2 * var(--inset));
+  padding-inline: calc(var(--gutter) - var(--inset));
 }
+
+/* Track colours. */
 .accent-orange {
   --accent: var(--c-orange);
-  --tint: var(--t-orange);
+  --panel: var(--d-orange);
 }
 .accent-green {
   --accent: var(--c-green);
-  --tint: var(--t-green);
+  --panel: var(--d-green);
 }
 .accent-teal {
   --accent: var(--c-teal);
-  --tint: var(--t-teal);
-}
-.accent-magenta {
-  --accent: var(--c-magenta);
-  --tint: var(--t-magenta);
+  --panel: var(--d-teal);
 }
 .accent-purple {
   --accent: var(--c-purple);
-  --tint: var(--t-purple);
-}
-.accent-amber {
-  --accent: var(--c-amber);
-  --tint: var(--t-amber);
+  --panel: var(--d-purple);
 }
 
-/* --mark follows the accent wherever the accent is re-pointed. */
-[class*='accent-'] {
-  --mark: var(--accent);
-}
-
-/* The multi-colour stripe — a nod to the UN SDG colour bar. */
-.stripe {
-  display: flex;
-  height: 4px;
-}
-
-.stripe > span {
-  flex: 1;
-}
-
-/*
- * The manuscript grid: a wide main column plus a narrow margin column for annotations.
- * Below 960px the margin column collapses and notes become inline asides.
- */
-.manuscript {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--s-4);
-}
-
-@media (min-width: 960px) {
-  .manuscript {
-    grid-template-columns: minmax(0, 1fr) var(--margin-col);
-    column-gap: var(--col-gap);
-  }
-
-  .manuscript > .margin {
-    grid-column: 2;
-  }
-}
-
-/* Mono label: the science voice at small size. */
+/* Small label. */
 .label {
-  font-family: var(--font-mono);
   font-size: var(--fs--1);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink-soft);
+}
+
+/* Dark panel, cobalt unless a track sets --panel: tokens re-mapped so children invert cleanly. */
+.panel-dark {
+  --paper: var(--panel, var(--cobalt));
+  --ink: #ffffff;
+  --ink-soft: color-mix(in srgb, #ffffff 74%, var(--paper));
+  --red: #ff5263;
+  --hairline-color: rgb(255 255 255 / 0.25);
+  --grid-line: rgb(150 200 255 / 0.3);
+  --globe: #1b3fc4;
+  --globe-lit: #4f7dff;
+  background: var(--paper);
+  color: var(--ink);
 }
