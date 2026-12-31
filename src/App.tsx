@@ -10,6 +10,7 @@ import { Hero } from './sections/Hero'
 import { Hosts } from './sections/Hosts'
 import { Judging } from './sections/Judging'
 import { Team } from './sections/Team'
+import { Partners } from './sections/Partners'
 import { Premise } from './sections/Premise'
 import { Timeline } from './sections/Timeline'
 import { Tracks } from './sections/Tracks'
@@ -41,6 +42,7 @@ export default function App() {
           <Judging />
           <Hosts />
           <Team />
+          <Partners />
           <FAQ />
           <ClosingCTA />
         </main>

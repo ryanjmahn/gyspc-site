@@ -104,6 +104,7 @@ export type SectionId =
   | 'judging'
   | 'hosts'
   | 'team'
+  | 'partners'
   | 'faq'
   | 'register'
 
@@ -150,8 +151,19 @@ export const hosts: Host[] = [
   },
 ]
 
-/** Scrolling partner-logo belt. Stays hidden until at least one logo is added. */
-export const partnerLogos: { name: string; src: string; href?: string }[] = []
+export const partners = {
+  /** Add `{ name, src: '/logos/<file>', href? }` for each partner, in display order. */
+  logos: [
+    {
+      name: 'Modus Ponens Institute',
+      src: '/logos/modus-ponens.png',
+      href: 'https://www.modusponensinstitute.com/',
+    },
+    { name: 'TKEthics', src: '/logos/tkethics.png', href: 'https://cn.tkethics.org/' },
+  ] as { name: string; src: string; href?: string }[],
+  invite: 'Partner with GYSPC',
+  text: 'We welcome schools, organizations and companies that want to support student work in science and policy.',
+}
 
 /* ------------------------------------------------------------------ */
 /* Sections & navigation                                              */
@@ -172,6 +184,7 @@ export const sections: Record<Exclude<SectionId, 'top'>, SectionMeta> = {
   },
   hosts: { id: 'hosts', title: 'Hosts' },
   team: { id: 'team', title: 'Executives' },
+  partners: { id: 'partners', title: 'Partners' },
   faq: { id: 'faq', title: 'Questions' },
   register: { id: 'register', title: 'Register' },
 }
@@ -182,6 +195,7 @@ export const nav: { label: string; section: SectionId }[] = [
   { label: 'Timeline', section: 'timeline' },
   { label: 'Hosts', section: 'hosts' },
   { label: 'Team', section: 'team' },
+  { label: 'Partners', section: 'partners' },
   { label: 'FAQ', section: 'faq' },
 ]
 

@@ -1,5 +1,4 @@
 import { HostMark } from '../components/HostMark'
-import { LogoBelt } from '../components/LogoBelt'
 import { Reveal } from '../components/Reveal'
 import { SectionHeader } from '../components/SectionHeader'
 import { MaybeText } from '../components/TBA'
@@ -39,7 +38,6 @@ export function Hosts() {
             </Reveal>
           ))}
         </div>
-        <LogoBelt />
       </div>
     </section>
   )
