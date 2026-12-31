@@ -1,0 +1,300 @@
+.diagram {
+  /* Shades of the card's own colour, so each scene stays in its track's palette. */
+  --mid: color-mix(in srgb, var(--accent) 22%, var(--paper));
+  --deep: color-mix(in srgb, #000000 45%, var(--paper));
+  width: 100%;
+  height: auto;
+}
+
+.diagram text {
+  fill: var(--ink);
+  font-size: 20px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+
+/* The scene shrinks to about half size on phones, so its labels grow to stay readable. */
+@media (max-width: 599px) {
+  .diagram text {
+    font-size: 27px;
+  }
+}
+
+.diagram .start {
+  text-anchor: start;
+}
+
+.diagram .end {
+  text-anchor: end;
+}
+
+.diagram .red,
+.redFill {
+  fill: var(--red);
+}
+
+.white {
+  fill: var(--ink);
+}
+
+.accent {
+  fill: var(--accent);
+}
+
+.mid {
+  fill: var(--mid);
+}
+
+.deep {
+  fill: var(--deep);
+}
+
+.redDots,
+.windows {
+  fill: none;
+  stroke: var(--red);
+  stroke-linecap: round;
+}
+
+.redLine {
+  stroke: var(--red);
+  stroke-width: 2.5;
+}
+
+/* Portrait */
+.skin {
+  fill: color-mix(in srgb, var(--accent) 22%, #ffffff);
+}
+
+.skinShade {
+  fill: color-mix(in srgb, var(--accent) 62%, #ffffff);
+}
+
+.feature {
+  fill: none;
+  stroke: var(--deep);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mesh {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+
+.generated {
+  clip-path: inset(0 0 0 50%) fill-box;
+  animation: split 7s ease-in-out infinite alternate;
+}
+
+.handle {
+  fill: none;
+  stroke: var(--deep);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: handle 7s ease-in-out infinite alternate;
+}
+
+.handle > path:first-child {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.handle > circle {
+  fill: var(--ink);
+  stroke: none;
+}
+
+@keyframes split {
+  from {
+    clip-path: inset(0 0 0 25%) fill-box;
+  }
+  to {
+    clip-path: inset(0 0 0 75%) fill-box;
+  }
+}
+
+/* A quarter of the 340-wide frame either side of centre. */
+@keyframes handle {
+  from {
+    transform: translateX(-85px);
+  }
+  to {
+    transform: translateX(85px);
+  }
+}
+
+/* Helix: each pair swings on a sine, one step behind its neighbour, which reads as rotation. */
+.rung {
+  stroke: color-mix(in srgb, var(--accent) 55%, var(--paper));
+  stroke-width: 5;
+}
+
+.spinRung,
+.spinA,
+.spinB {
+  animation: 4s cubic-bezier(0.37, 0, 0.63, 1) calc(var(--turn) * -8s) infinite alternate;
+}
+
+.spinRung {
+  animation-name: spin-rung;
+}
+
+.spinA {
+  animation-name: spin-ball;
+}
+
+.spinB {
+  animation-name: spin-ball;
+  animation-direction: alternate-reverse;
+}
+
+.edited .rung {
+  stroke: var(--red);
+}
+
+.edited circle {
+  fill: var(--red);
+}
+
+.focus {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+}
+
+@keyframes spin-rung {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(-1);
+  }
+}
+
+@keyframes spin-ball {
+  from {
+    transform: translateY(-100px);
+  }
+  to {
+    transform: translateY(100px);
+  }
+}
+
+/* Sky */
+.sun {
+  fill: #ffd166;
+}
+
+.sunGlow {
+  fill: #ffd166;
+  opacity: 0.22;
+}
+
+.ray {
+  fill: none;
+  stroke: #ffd166;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 14 12;
+  animation: flow 1.1s linear infinite;
+}
+
+.bounce {
+  opacity: 0.65;
+}
+
+.plane {
+  transform: translate(262px, 178px);
+  animation: fly 12s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+@keyframes fly {
+  from {
+    transform: translate(-40px, 238px) rotate(-14deg);
+  }
+  50% {
+    transform: translate(262px, 178px) rotate(0deg);
+  }
+  to {
+    transform: translate(600px, 238px) rotate(14deg);
+  }
+}
+
+/* City */
+.roof {
+  fill: color-mix(in srgb, var(--accent) 82%, #ffffff);
+}
+
+.wallLeft {
+  fill: color-mix(in srgb, var(--accent) 62%, var(--paper));
+}
+
+.wallRight {
+  fill: color-mix(in srgb, var(--accent) 38%, var(--paper));
+}
+
+.windows {
+  stroke: #ffe9b8;
+}
+
+.beam {
+  fill: var(--red);
+  opacity: 0.3;
+}
+
+.pole {
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+
+.walker {
+  transform: translate(var(--x1), var(--y1));
+  animation: walk 14s linear calc(var(--i) * -1.4s) infinite;
+}
+
+.blink {
+  animation: blink 1.4s steps(2, jump-none) infinite;
+}
+
+@keyframes walk {
+  to {
+    transform: translate(var(--x2), var(--y2));
+  }
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* Off screen, or by preference, every scene holds a still that already reads. */
+.paused * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram * {
+    animation-play-state: paused;
+  }
+
+  .generated,
+  .handle,
+  .plane {
+    animation: none;
+  }
+}

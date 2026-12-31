@@ -36,18 +36,16 @@ export type Host = {
 
 export type IllustrationId = 'ai' | 'bio' | 'climate' | 'society'
 
-/** Colours from the global palette (tokens.css). Each section and track gets one. */
-export type Accent = 'blue' | 'orange' | 'green' | 'teal' | 'magenta' | 'purple' | 'amber'
+/** Track colours, from tokens.css. */
+export type Accent = 'purple' | 'green' | 'teal' | 'orange'
 
 export type Track = {
   id: string
   name: string
   topics: string[]
-  /** Draft framing question, shown in serif italic. */
+  /** Draft framing question, shown in serif. */
   question: string
   accent: Accent
-  /** UN Sustainable Development Goals this track speaks to (numbers; see `sdgs`). */
-  sdgs: number[]
   illustration: IllustrationId
   /** Screen-reader description of the track illustration. */
   illustrationLabel: string
@@ -250,69 +248,45 @@ export const tracks: Track[] = [
     id: 'ai-digital-society',
     name: 'AI & Digital Society',
     accent: 'purple',
-    sdgs: [4, 9, 16],
     topics: ['deepfakes', 'AI in education', 'algorithmic bias', 'youth AI protections'],
     question: 'When a machine can fake a face, who is responsible for the truth?',
     illustration: 'ai',
     illustrationLabel:
-      'A face drawn as a halftone dot grid labelled “source: unverified”. A red bracket marks half of the face, with the handwritten note “consent?”.',
+      'A portrait split by a sliding line. One side is a real person; the other is the same face rebuilt from red dots and a mesh, labelled “AI-generated”.',
   },
   {
     id: 'bioethics-health',
     name: 'Bioethics & Health',
     accent: 'green',
-    sdgs: [3, 10],
     topics: ['genetic engineering', 'neurotechnology', 'health-data privacy'],
     question: 'If we can edit life, who gets to write the rules?',
     illustration: 'bio',
     illustrationLabel:
-      'A DNA sequence written out as lines of text. One codon is struck through in red and a replacement is inserted above it, like an editor correcting a sentence.',
+      'A turning DNA double helix. One pair is red and circled, labelled “One edited gene”; the rest is unchanged.',
   },
   {
     id: 'climate-environmental-technology',
     name: 'Climate & Environmental Technology',
     accent: 'teal',
-    sdgs: [7, 13],
     topics: ['geoengineering', 'carbon removal', 'climate adaptation'],
     question: 'Who consents to engineering the sky?',
     illustration: 'climate',
     illustrationLabel:
-      'A line chart with a rising curve on a faint grid. A red intervention line branches off and bends the curve downward, annotated “at whose risk?”.',
+      'A plane sprays a red layer of particles high above a city. Most of the sunlight hitting the layer is reflected back to space.',
   },
   {
     id: 'future-society',
     name: 'Future Society',
     accent: 'orange',
-    sdgs: [8, 10, 11],
     topics: ['automation', 'inequality', 'smart cities', 'surveillance'],
     question: 'Who is the smart city smart for?',
     illustration: 'society',
     illustrationLabel:
-      'A top-down street grid with small dots for people. Red dashed sightlines fan out from camera points, and one city block is circled in red.',
+      'A city block seen from above, with one camera watching a crossing. People turn red as they walk through its view.',
   },
 ]
 
-/** Caption over the dither band at the top of the Tracks section. */
-export const signalCaption = 'Signal → decision'
-
-export const tracksFootnote = 'One winner is selected per track.'
-
-/** UN Sustainable Development Goals referenced by the tracks — official names and colours. */
-export const sdgs: Record<number, { name: string; color: string; darkText?: boolean }> = {
-  3: { name: 'Good Health and Well-being', color: '#4C9F38' },
-  4: { name: 'Quality Education', color: '#C5192D' },
-  7: { name: 'Affordable and Clean Energy', color: '#FCC30B', darkText: true },
-  8: { name: 'Decent Work and Economic Growth', color: '#A21942' },
-  9: { name: 'Industry, Innovation and Infrastructure', color: '#FD6925', darkText: true },
-  10: { name: 'Reduced Inequalities', color: '#DD1367' },
-  11: { name: 'Sustainable Cities and Communities', color: '#FD9D24', darkText: true },
-  13: { name: 'Climate Action', color: '#3F7E44' },
-  16: { name: 'Peace, Justice and Strong Institutions', color: '#00689D' },
-}
-
-export const sdgLabel = 'Related UN SDGs'
-export const sdgNote =
-  'SDG links are thematic. GYSPC is an independent student competition, not affiliated with the United Nations.'
+export const tracksNote = 'One winner is selected per track.'
 
 /* ------------------------------------------------------------------ */
 /* Format                                                         */
