@@ -84,9 +84,9 @@ export type Judge = { name: string; affiliation: string }
 export type Executive = {
   name: string
   /** Position at their home organisation, e.g. 'Founder & Executive Director'. */
-  position: string
+  position?: string
   /** Home organisation. Starts with "IES" or "STEMise" to pick up that host's colour. */
-  affiliation: string
+  affiliation?: string
   /** Their roles on the GYSPC committee (English + optional Korean). */
   roles: { en: string; ko?: string }[]
   /** Path under /public, e.g. '/team/ryan-ahn.webp' (square headshot). TBA → placeholder. */
@@ -394,65 +394,52 @@ export const judging = {
 export const prizes: Prize[] = []
 
 /* ------------------------------------------------------------------ */
-/* §08 Executives                                                     */
+/* Executives                                                     */
 /* ------------------------------------------------------------------ */
 
 /**
  * To add a photo: put the image in public/team/ and set `photo: '/team/<file>.webp'`.
  * Square headshots (around 480×480) work best.
  */
-export const executivesRolesLabel = 'GYSPC'
-
-export const executives: { heading: string; headingKo?: string; people: Executive[] }[] = [
-  {
-    heading: 'Competition Directors',
-    headingKo: '대회 공동운영위원장',
-    people: [
-      {
-        name: 'Ryan Ahn',
-        position: 'Founder & Executive Director',
-        affiliation: 'STEMise',
-        roles: [
-          { en: 'Competition Director', ko: '대회 공동운영위원장' },
-          { en: 'Tech Department' },
-        ],
-        photo: '/team/ryan-ahn.webp',
-      },
-      {
-        name: 'Joseph Kang',
-        position: 'Vice Chairman',
-        affiliation: 'IES Global Foundation',
-        roles: [{ en: 'Competition Director', ko: '대회 공동운영위원장' }],
-        photo: '/team/joseph-kang.webp',
-      },
-    ],
-  },
-  {
-    heading: 'Executive Team',
-    people: [
-      {
-        name: 'Sean Jiho Han',
-        position: 'President',
-        affiliation: 'IES Global Foundation',
-        roles: [{ en: 'Deputy Executive Director', ko: '부운영위원장' }],
-        photo: '/team/sean-han.webp',
-      },
-      {
-        name: 'Ryan Cha',
-        position: 'President',
-        affiliation: 'IES Korea',
-        roles: [{ en: 'Logistics Department', ko: '운영기획본부장' }],
-        photo: '/team/ryan-cha.webp',
-      },
-      {
-        name: 'Jaehoo Lee',
-        position: 'Business Analyst',
-        affiliation: 'IES Global Foundation',
-        roles: [{ en: 'Public Relations Department', ko: '대외협력홍보본부장' }],
-        photo: '/team/jaehoo-lee.webp',
-      },
-    ],
-  },
+/** Two rows: directors first and larger, then the rest of the team. */
+export const executives: Executive[][] = [
+  [
+    {
+      name: 'Joseph Kang',
+      position: 'Vice Chairman',
+      affiliation: 'IES Global Foundation',
+      roles: [{ en: 'Competition Director', ko: '대회 공동운영위원장' }],
+      photo: '/team/joseph-kang.webp',
+    },
+    {
+      name: 'Ryan Ahn',
+      position: 'Founder & Executive Director',
+      affiliation: 'STEMise',
+      roles: [{ en: 'Competition Director', ko: '대회 공동운영위원장' }, { en: 'Tech Department' }],
+      photo: '/team/ryan-ahn.webp',
+    },
+  ],
+  [
+    {
+      name: 'Sean Jiho Han',
+      position: 'President',
+      affiliation: 'IES Global Foundation',
+      roles: [{ en: 'Deputy Executive Director', ko: '부운영위원장' }],
+      photo: '/team/sean-han.webp',
+    },
+    {
+      name: 'Ryan Cha',
+      position: 'President',
+      affiliation: 'IES Korea',
+      roles: [{ en: 'Co-Deputy Executive Director', ko: '공동 부운영위원장' }],
+      photo: '/team/ryan-cha.webp',
+    },
+    {
+      name: 'Ryan Sohn',
+      roles: [{ en: 'Logistics Department', ko: '운영기획본부장' }],
+      photo: TBA,
+    },
+  ],
 ]
 
 /* ------------------------------------------------------------------ */

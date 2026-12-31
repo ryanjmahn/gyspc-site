@@ -1,33 +1,10 @@
-.group + .group {
-  margin-top: var(--section-gap);
-}
-
-.groupHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--s-1) var(--s-2);
-  padding-bottom: var(--s-2);
-  margin-bottom: var(--s-4);
-  border-bottom: 1px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: var(--fs--1);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.groupKo {
-  font-family: var(--font-sans);
-  letter-spacing: 0.02em;
-  color: var(--ink-soft);
-  font-weight: 400;
-}
-
 .people {
   display: grid;
   gap: var(--s-4) var(--s-5);
+}
+
+.people + .people {
+  margin-top: var(--section-gap);
 }
 
 /* Every person: a small square portrait with the caption beside it. */
@@ -35,7 +12,7 @@
   display: grid;
   grid-template-columns: var(--pic) minmax(0, 1fr);
   column-gap: var(--s-3);
-  align-items: center;
+  align-items: start;
 }
 
 .lead {
@@ -78,7 +55,8 @@
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  background: var(--tint);
+  background: var(--paper-2);
+  border-radius: var(--radius);
 }
 
 .placeholder {
@@ -89,7 +67,7 @@
 }
 
 .initials {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: var(--fs-4);
   line-height: 1;
   color: var(--accent);
@@ -104,10 +82,8 @@
   position: absolute;
   left: 0.4rem;
   bottom: 0.3rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs--2);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--ink-soft);
 }
 
@@ -117,7 +93,7 @@
 }
 
 .name {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: var(--fs-2);
   font-weight: 500;
   line-height: 1.15;
@@ -128,10 +104,9 @@
 }
 
 .org {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs--1);
   font-weight: 500;
-  letter-spacing: 0.04em;
 }
 
 .stemise {
@@ -149,18 +124,10 @@
   margin-top: 0.2rem;
 }
 
-.rolesLabel {
+.roles {
   margin-top: var(--s-1);
   padding-top: var(--s-1);
   border-top: var(--hairline);
-  font-family: var(--font-mono);
-  font-size: var(--fs--2);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.roles {
   display: grid;
   gap: 0.35rem;
 }
