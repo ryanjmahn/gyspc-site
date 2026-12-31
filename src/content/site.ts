@@ -25,8 +25,6 @@ export type Host = {
   id: 'ies' | 'stemise'
   name: string
   shortName: string
-  /** Which of the site's two voices this host carries. */
-  voice: 'humanities' | 'science'
   role: string
   description: Maybe<string>
   url: Maybe<string>
@@ -128,28 +126,27 @@ export const identity = {
   logo: '/logos/gyspc.jpg',
 }
 
+/** Alphabetical: IES, then STEMise. */
 export const hosts: Host[] = [
-  {
-    id: 'stemise',
-    name: 'STEMise',
-    shortName: 'STEMise',
-    voice: 'science',
-    role: 'Co-host · the STEM voice',
-    description:
-      'An international youth-led nonprofit running free global STEM competitions and hackathons, and supporting student-led chapters in their own communities.',
-    url: 'https://www.stemise.org',
-    logo: '/logos/stemise.webp',
-  },
   {
     id: 'ies',
     name: 'Interscholastic Ethics Society',
     shortName: 'IES',
-    voice: 'humanities',
     role: 'Co-host · the ethics & policy voice',
     description:
       'A student-led organization dedicated to ethical discourse and civic engagement — founded in Korea in 2023, it turns dialogue into service through ethics forums, debate, policy advocacy and community service.',
     url: 'https://ie-society.com',
     logo: '/logos/ies.webp',
+  },
+  {
+    id: 'stemise',
+    name: 'STEMise',
+    shortName: 'STEMise',
+    role: 'Co-host · the STEM voice',
+    description:
+      'A student-led organization that runs free hackathons, olympiads and challenges for students worldwide. It has served more than 7,900 students from 142 countries, and supports 129 student-led chapters and hands-on STEM education.',
+    url: 'https://www.stemise.org',
+    logo: '/logos/stemise.webp',
   },
 ]
 
